@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { MutableRefObject } from 'react';
+import { addCoxBazarMountainSector } from './coxBazarMountainSector';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -120,6 +121,9 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     const radius = 13 + (i % 5) * 5;
     makeRock(scene, Math.cos(angle) * radius, Math.sin(angle) * radius, 0.6 + (i % 3) * 0.28);
   }
+
+  // Inland side: dense Cox's Bazar hill jungle, winding paved access road and elevated army camp.
+  addCoxBazarMountainSector(scene, { terrainHeight });
 
   const player = new THREE.Group();
   const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x315d79, roughness: 0.82 });
