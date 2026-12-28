@@ -103,7 +103,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   for (let i = 0; i < 22; i++) {
     const angle = (i / 22) * Math.PI * 2 + 0.2;
     const radius = 28 + (i % 4) * 4;
-    createDetailedCoconutPalm(scene, Math.cos(angle) * radius, Math.sin(angle) * radius, 0.72 + (i % 3) * 0.13, 900 + i);
+    createDetailedCoconutPalm(scene, Math.cos(angle) * radius, Math.sin(angle) * radius, terrainHeight(Math.cos(angle) * radius, Math.sin(angle) * radius), 0.72 + (i % 3) * 0.13, 900 + i);
   }
   for (let i = 0; i < 16; i++) {
     const angle = i * 2.399;
