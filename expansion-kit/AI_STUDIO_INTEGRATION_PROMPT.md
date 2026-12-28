@@ -101,3 +101,17 @@ COX'S LAND is a team-based survival game. Teams build and defend camps; enemy te
 - Wire scavenger AI into the existing wildlife/NPC update loop; do not spawn a parallel AI manager.
 - Wire burial into the interaction and remains state lifecycle.
 - Keep all new logic isolated and adapt to the current Package 02/03 workspace; never overwrite its newer files with old prototype sources.
+
+## L. Combat equipment and weapon variety
+- Import `combat/weaponCatalog.ts` and `combat/combatRules.ts`. The catalog includes 4 pistols, 4 rifles, 3 sniper/marksman weapons, 3 shotguns, 6 close-range options and 4 long-range support options.
+- Use fictional names and abstract game-only stats. Implement pickup, inventory slots, weapon switching, aim, fire, reload, magazine/reserve counts, hit feedback, drop/pickup and rarity. No real-world model or ammunition specification is required.
+- Distinguish roles: pistols are backup/lightweight; rifles are versatile; sniper/marksman are precision but slow; shotguns dominate only very close range; close-range weapons reward mobility; long-range support weapons trade mobility/reload speed for range or sustained cover.
+- Apply range falloff, armor reduction, spread, movement penalty and cooldown through the shared combat system. Keep friendly fire disabled by default. Avoid one weapon being best in every situation.
+- Loot distribution: common sidearms/tools around basic settlements; close-range and standard rifles in contested camps; rare precision and support equipment in high-risk military locations or late-match objectives. Avoid guaranteed high-tier loot.
+
+## M. Survival tools and island facilities
+- Import `gameplay/survivalTools.ts`: grass sickle cuts grass and gathers fiber; utility knife supports basic harvesting/crafting; fire starter lights campfires and cooking fires when fuel is available.
+- Import `world/poiCatalog.ts` and create two fully explorable POIs: (1) Army Camp on inland high ground with fence, guard/watch towers, barracks, command tent, vehicle shed, supply store, training yard and radio mast; (2) Fire & Rescue Station near a road and coast with fire-engine bay, rescue-boat dock, watch room, medical/equipment corner, siren and training area.
+- Add patrol/alert behavior and valuable but balanced supplies at the army camp. The fire station should offer rescue/utility supplies and a few objectives, not function as a free combat loot chest.
+- Keep the volcano as a distant horizon landmark with a subtle night glow/smoke effect. Do not turn it into a playable volcano or move it onto the main island.
+- Integrate all pickups, tools, POIs, interaction prompts, inventory icons, sound/VFX and save state into existing systems. Do not create parallel inventory or interaction systems.
