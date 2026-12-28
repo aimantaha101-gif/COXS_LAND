@@ -79,3 +79,25 @@ COX'S LAND is a team-based survival game. Teams build and defend camps; enemy te
 - Report exact files changed, test/build result, visual preview result and any unverified Android behavior.
 - Do not claim success unless the feature was actually tested.
 - Do not create final character models or vehicle art; the owner will direct those separately.
+
+## I. Offshore ocean, fishing and a small outer island
+- Import `world/oceanRenderProfile.ts`. Current swimming distance is too limited: expand the navigable ocean area and tune swim stamina/safety boundaries so the player can travel meaningfully farther offshore. Do not let the player swim infinitely; provide readable boundary feedback and make boats the efficient long-distance option.
+- Add at least one small, clearly visible and reachable offshore island/islet beyond the main coast. It should have its own shoreline, rocks, a few palms/vegetation, a landing area, fishing points and small exploration rewards. Keep it separate from the main island silhouette.
+- Improve ocean waves substantially: layered waves with different sizes/directions/speeds, animated normal/detail patterns, crest and shoreline foam, sunlight glints/specular streaks and subtle color/depth gradients. Water must not look like a flat smooth blue sheet. Make waves respond visually to the sun direction. Keep mobile performance using LOD and no expensive real-time reflection or screen-space refraction.
+- Add usable sea fishing zones: near shore, reef, deep sea and offshore islet. Catch variety and availability can depend on zone/time; do not make fish only decorative.
+
+## J. Harvesting, digging, hyena scavenging and burial
+- Import `gameplay/resourceActions.ts`, `gameplay/wildlifeScavenging.ts` and `gameplay/burialSystem.ts`.
+- Trees must be harvestable: axe interaction, health/hit feedback, falling animation, stump remaining, wood/fiber drops. A building footprint blocked by a tree must require the player to chop/clear it first. Preserve regrowth rules and avoid chopping protected decorative trees if any.
+- Soil must be diggable with a shovel. Create persistent but bounded holes/depressions and allow refilling with soil. Digging must have a timed interaction and resource cost. Reject digging on roads, beneath foundations/buildings and underwater. Do not fake holes with a dark decal only; deform terrain mesh or use a proper bounded terrain-edit layer with collision update.
+- Add hyenas as night wildlife. If player remains are left unburied, hyenas can detect the scent, investigate, approach and scavenge. They should flee when a living player comes close; attacks on living players should be exceptional and clearly telegraphed, not default. Keep depiction non-graphic.
+- Add burial interaction: shovel + soil, timed progress, valid diggable ground. Successful burial marks remains buried and removes their scent attraction so scavengers stop targeting them. Keep the system respectful and non-graphic.
+- Do not add gore or graphic corpse detail. Represent remains abstractly and keep gameplay focused on survival/resource consequences.
+
+## K. Integration and validation additions
+- Wire tree harvesting into the existing interaction/inventory/building placement pipeline.
+- Wire digging into terrain mesh and collision safely; preserve terrain edits in save state.
+- Wire ocean swim limits, boat movement, fishing and islet landing into existing movement/world bounds.
+- Wire scavenger AI into the existing wildlife/NPC update loop; do not spawn a parallel AI manager.
+- Wire burial into the interaction and remains state lifecycle.
+- Keep all new logic isolated and adapt to the current Package 02/03 workspace; never overwrite its newer files with old prototype sources.
