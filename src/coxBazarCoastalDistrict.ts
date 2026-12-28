@@ -26,7 +26,7 @@ function makeSignTexture(lines: string[], bg: string, fg = '#fff8dc') {
   return texture;
 }
 
-export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: TerrainHeight) {
+export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: TerrainHeight, sun: THREE.DirectionalLight) {
   const root = new THREE.Group();
   root.name = 'cox-bazar-coastal-town-street-and-beachfront';
   const asphalt = new THREE.MeshStandardMaterial({ color: 0x444744, roughness: 0.98 });
@@ -302,6 +302,20 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
   return {
     root,
     update(elapsedSeconds: number) {
+      const cycle = (elapsedSeconds % 900) / 900;
+      const angle = cycle * Math.PI * 2 - Math.PI / 2;
+      const daylight = Math.max(0, Math.sin(angle));
+      const twilight = Math.max(0, 1 - Math.abs(daylight) * 2.2);
+      const nightColor = new THREE.Color(0x101d35);
+      const dayColor = new THREE.Color(0x8dc9e3);
+      const sunsetColor = new THREE.Color(0xe99a68);
+      const skyColor = nightColor.clone().lerp(dayColor, Math.pow(daylight, 0.55));
+      if (twilight > 0.12) skyColor.lerp(sunsetColor, twilight * 0.48);
+      scene.background = skyColor;
+      if (scene.fog instanceof THREE.Fog) scene.fog.color.copy(skyColor);
+      sun.position.set(Math.cos(angle) * 48, Math.max(-8, Math.sin(angle) * 58), 25);
+      sun.intensity = 0.08 + daylight * 2.0 + twilight * 0.22;
+      sun.color.copy(new THREE.Color(0xffd3a0).lerp(new THREE.Color(0xfff1d2), daylight));
       cloudRoot.children.forEach((cloud, index) => {
         cloud.position.x += 0.0018 * (1 + (index % 3) * 0.22);
         if (cloud.position.x > 112) cloud.position.x = -112;
