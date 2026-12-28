@@ -58,20 +58,22 @@ function makeLeafletGeometry(length: number, width: number): THREE.BufferGeometr
   return geometry;
 }
 
-function makeBarkRings(): THREE.Group {
-  const rings = new THREE.Group();
+function makeBarkRings(): THREE.InstancedMesh {
+  const geometry = new THREE.TorusGeometry(0.35, 0.035, 5, 12);
+  const rings = new THREE.InstancedMesh(geometry, barkMaterial, 13);
+  const dummy = new THREE.Object3D();
   for (let i = 0; i < 13; i++) {
     const y = 0.35 + i * 0.39;
     const radius = THREE.MathUtils.lerp(0.39, 0.235, i / 13);
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(radius, 0.035 + (i % 3) * 0.008, 5, 12),
-      i % 3 === 0 ? barkDarkMaterial : barkMaterial,
-    );
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = y;
-    ring.scale.set(1, 0.92, 1);
-    rings.add(ring);
+    dummy.position.set(0, y, 0);
+    dummy.rotation.x = Math.PI / 2;
+    dummy.scale.setScalar(radius / 0.35);
+    dummy.updateMatrix();
+    rings.setMatrixAt(i, dummy.matrix);
   }
+  rings.instanceMatrix.needsUpdate = true;
+  rings.name = 'instanced-palm-bark-rings';
+  rings.castShadow = true;
   return rings;
 }
 
