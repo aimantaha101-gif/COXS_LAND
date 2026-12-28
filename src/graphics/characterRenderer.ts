@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createDetailedSkinMaterial } from './materialLibrary';
 
 export interface DetailedPlayerCharacter {
   root: THREE.Group;
@@ -6,7 +7,7 @@ export interface DetailedPlayerCharacter {
   update(timeSeconds: number, moving: boolean): void;
 }
 
-const skin = new THREE.MeshStandardMaterial({ color: 0xb97858, roughness: 0.78, metalness: 0 });
+const skin = createDetailedSkinMaterial();
 const skinShadow = new THREE.MeshStandardMaterial({ color: 0x8c563f, roughness: 0.9 });
 const shirt = new THREE.MeshStandardMaterial({ color: 0x315d79, roughness: 0.88 });
 const shirtDark = new THREE.MeshStandardMaterial({ color: 0x203f53, roughness: 0.92 });
