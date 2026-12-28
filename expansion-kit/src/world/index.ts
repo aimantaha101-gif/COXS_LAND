@@ -7,3 +7,4 @@ export * from "./riverRenderProfile";
 export * from "./matchClock";
 export * from "./oceanRenderProfile";
 export * from "./poiCatalog";
+export * from "./armyCampRaid";
