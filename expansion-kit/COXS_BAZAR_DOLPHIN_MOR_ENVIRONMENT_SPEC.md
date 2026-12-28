@@ -154,3 +154,49 @@ The Cox's Bazar developed/tourist district is the high-density scavenging zone:
 - The deep jungle and ordinary hills have lower-density survival loot: fruit, wood, stone, herbs, water access and occasional small caches, not the same weapon density as the city/camp.
 - Author spawn points per room/building with clear loot category, tier, respawn policy (normally no respawn during one match), visibility and interaction radius. Prevent loot from floating, clipping, or appearing inside inaccessible geometry.
 - Preserve match fairness: randomize within authored spawn anchors and rarity caps; do not guarantee top-tier weapons to every team.
+
+
+## 19. Current procedural implementation files (initial blockout)
+The expansion branch now contains these first-pass source modules:
+- src/bangladeshGroundVegetation.ts — instanced grass/sedge/fern/creeper archetypes, biome distribution and shader wind.
+- src/saintMartinIslet.ts — Saint Martin-inspired offshore islet with coconut palms, Keya-like coastal plants, thatched huts, jetty and a small boat.
+- src/coxBazarCoastalDistrict.ts — paved road, hotel/restaurant facade archetypes, Bengali/English signboards, police box, abandoned static vehicles, benches, reclining loungers, umbrellas, Dolphin Mor marine sculpture, clouds and preview sky cycle.
+- src/coxBazarMountainSector.ts — mountain/jungle/road/Army Camp visual blockout.
+- src/coxBazarLootZones.ts — urban and camp loot spawn anchors.
+- src/game.ts — connects the above modules into the current scene.
+
+These are procedural first-pass assets. They have not yet been visually verified in the game preview, collision-integrated, typechecked or performance-tested. Do not describe them as final quality or exact 1:1 reconstruction until those checks are complete.
+
+## 20. Saint Martin-inspired islet ecology and built form
+Use the Saint Martin's Island biological survey and Bangladesh Department of Environment master plan as ecological references:
+- Coconut palms around homesteads and cultivated settlement areas.
+- Keya / Pandanus as a strong coastal/dune-edge visual identity, with spiky radial leaves and visible fruits.
+- Nishinda in sandy patches.
+- Shaora / Streblus asper and other locally recorded shrubs/trees in suitable rocky/sandy habitat.
+- Small mangrove patches with Keora / Sonneratia apetala and Lumnitzera racemosa only in suitable tidal/wet pockets.
+- Modest coastal homestead huts, timber/bamboo structure, raised floor where appropriate, thatched roof, simple footpaths and fishing boat/jetty.
+Avoid filling the whole islet with coconut palms only; preserve open sand, rock and natural vegetation pattern. The islet in current code is only a visual blockout until swim/boat traversal and collision make it reachable.
+
+Reference evidence:
+- BOBLME (2015), Saint Martin's biological survey report: https://www.boblme.org/documentRepository/BOBLME-2015-Ecology-48.pdf
+- Government of Bangladesh, Department of Environment, Strategic Master Plan of Saint Martin's Island (September 2025): https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-moef/2024/12/c872f439de054c2c871e50825786e0d7.pdf
+
+## 21. Bangladesh hillscape reference distinction
+Use the different hill regions as visual references, not as a claim that they are geographically adjacent to Cox's Bazar:
+- Cox's Bazar inland hills: coastal hill silhouette, tropical/subtropical forest and humid haze; this remains the actual playable hill identity.
+- Sitakunda / Chandranath: layered green slopes, forest trails, rock/stream gullies and nearby waterfall inspiration.
+- Khagrachhari / Alutila: broad valley viewpoints, layered distant ridges and open sky.
+- Sajek: mist bands between distant ridges and cloud-wrapped valley atmosphere; use only for optional weather/atmospheric inspiration.
+Do not place an Alutila viewpoint or Sajek-style mountain ridge directly next to Dolphin Mor as if it were the real Cox's Bazar landscape. The actual location layout remains coherent.
+
+Reference sources:
+- Sitakunda / Chandranath: https://vromonguide.com/sitakunda-day-tour-plan
+- Official Alutila Tourism Center, Khagrachhari: https://alutila.dc-khagrachhari.gov.bd/
+- Sajek photo/reporting reference: https://www.prothomalo.com/bangladesh/
+
+## 22. Photo asset ingestion and exact-replica limits
+See expansion-kit/COX_BAZAR_IMAGE_REFERENCE_MANIFEST.md for curated photo sources and licensing notes.
+- Dolphin Square / Kolatoli reference images include Wikimedia Commons photos by Owais Al Qarni under CC BY-SA 4.0; comply with attribution and share-alike if those actual files are reused.
+- Some hotel/restaurant photos and publisher images are reference-only; do not ship them in the game without permission.
+- Use a photo as a close-up building texture only if it is a properly licensed texture and the intended flat/photo appearance is desired. For playable close-up architecture, reconstruct geometry and create original materials.
+- Exact building replication requires multiple photos of the same facade, front/side angles, signage details and verified location. One image is not enough to promise a 1:1 replica.
