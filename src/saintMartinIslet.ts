@@ -73,7 +73,7 @@ export function addSaintMartinStyleIslet(scene: THREE.Scene) {
   // Segmented, slightly leaning coconut palms with individual fronds and coconuts.
   const addCoconutPalm = (x: number, z: number, scale: number, lean = 0) => {
     const palm = new THREE.Group();
-    palm.position.set(x, 0, z);
+    palm.position.set(x, 0.8, z);
     palm.scale.setScalar(scale);
     palm.rotation.z = lean;
     const trunk = new THREE.Group();
@@ -160,7 +160,7 @@ export function addSaintMartinStyleIslet(scene: THREE.Scene) {
   // Three modest island homestead huts with timber posts, raised floor and thatched roof.
   const addHut = (x: number, z: number, scale: number, rotation: number) => {
     const hut = new THREE.Group();
-    hut.position.set(x, 0.1, z);
+    hut.position.set(x, 0.4, z);
     hut.scale.setScalar(scale);
     hut.rotation.y = rotation;
     const floor = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 3.2), timber);
@@ -198,7 +198,7 @@ export function addSaintMartinStyleIslet(scene: THREE.Scene) {
   // Sand footpath, a simple wooden jetty and a pulled-up fishing boat.
   const path = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 10), wetSand);
   path.rotation.x = -Math.PI / 2;
-  path.position.set(0.5, 1.29, -7.1);
+  path.position.set(0.5, 0.36, -7.1);
   root.add(path);
   const jetty = new THREE.Group();
   jetty.position.set(0.2, 0.2, -11.2);
