@@ -46,7 +46,7 @@ const PLANTS: PlantKind[] = [
   { id: 'axonopus-compressus', color: 0x4f8343, leaf: 'blade', height: 0.17, width: 0.5, blades: 18, biome: 'open', density: 40 },
   { id: 'echinochloa-colona', color: 0x78904a, leaf: 'reed', height: 0.72, width: 0.28, blades: 8, biome: 'open', density: 36 },
   { id: 'urochloa-mutica', color: 0x678547, leaf: 'blade', height: 0.95, width: 0.35, blades: 10, biome: 'wet', density: 36 },
-  { id: 'oplis-menu-compositus-shade', color: 0x426f3b, leaf: 'broad', height: 0.38, width: 0.35, blades: 10, biome: 'jungle', density: 42 },
+  { id: 'oplismenus-compositus-shade', color: 0x426f3b, leaf: 'broad', height: 0.38, width: 0.35, blades: 10, biome: 'jungle', density: 42 },
   { id: 'cyperus-rotundus', color: 0x74884a, leaf: 'reed', height: 0.4, width: 0.22, blades: 7, biome: 'open', density: 36 },
   { id: 'kyllinga-brevifolia', color: 0x87934f, leaf: 'reed', height: 0.28, width: 0.18, blades: 7, biome: 'wet', density: 36 },
   { id: 'leersia-hexandra', color: 0x4c7542, leaf: 'blade', height: 0.78, width: 0.27, blades: 10, biome: 'wet', density: 42 },
@@ -64,6 +64,8 @@ const PLANTS: PlantKind[] = [
   { id: 'pteris-vittata-fern', color: 0x4b7b45, leaf: 'fern', height: 0.82, width: 0.76, blades: 8, biome: 'jungle', density: 38 },
   { id: 'diplazium-forest-fern', color: 0x356b42, leaf: 'fern', height: 1.08, width: 0.95, blades: 8, biome: 'jungle', density: 34 },
   { id: 'canavalia-rosea-beach-vine', color: 0x5c8a46, leaf: 'creeper', height: 0.14, width: 0.88, blades: 10, biome: 'coast', density: 36 },
+  { id: 'paspalum-scrobiculatum', color: 0x718b4b, leaf: 'blade', height: 0.56, width: 0.32, blades: 9, biome: 'coast', density: 36 },
+  { id: 'acrostichum-aureum-tiger-fern', color: 0x477548, leaf: 'fern', height: 1.22, width: 1.0, blades: 8, biome: 'wet', density: 34 },
 ];
 
 function seededRandom(seed: number) {
