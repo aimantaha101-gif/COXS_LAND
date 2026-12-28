@@ -81,6 +81,42 @@ export function createDetailedTerrainMaterial(): THREE.MeshStandardMaterial {
   });
 }
 
+export function createDetailedSkinMaterial(): THREE.MeshStandardMaterial {
+  const poreAlbedo = createNoiseTexture(90121, 'albedo');
+  const poreRoughness = createNoiseTexture(90122, 'roughness');
+  const poreHeight = createNoiseTexture(90123, 'height');
+  poreAlbedo.repeat.set(2.2, 2.2);
+  poreRoughness.repeat.set(2.2, 2.2);
+  poreHeight.repeat.set(2.2, 2.2);
+  return new THREE.MeshStandardMaterial({
+    color: 0xb97858,
+    map: poreAlbedo,
+    roughnessMap: poreRoughness,
+    bumpMap: poreHeight,
+    bumpScale: 0.012,
+    roughness: 0.78,
+    metalness: 0,
+  });
+}
+
+export function createDetailedBarkMaterial(): THREE.MeshStandardMaterial {
+  const barkAlbedo = createNoiseTexture(71031, 'albedo');
+  const barkRoughness = createNoiseTexture(71032, 'roughness');
+  const barkHeight = createNoiseTexture(71033, 'height');
+  barkAlbedo.repeat.set(1.4, 7.5);
+  barkRoughness.repeat.set(1.4, 7.5);
+  barkHeight.repeat.set(1.4, 7.5);
+  return new THREE.MeshStandardMaterial({
+    color: 0x765039,
+    map: barkAlbedo,
+    roughnessMap: barkRoughness,
+    bumpMap: barkHeight,
+    bumpScale: 0.095,
+    roughness: 0.94,
+    metalness: 0,
+  });
+}
+
 export function disposeDetailedMaterial(material: THREE.Material): void {
   const candidate = material as THREE.MeshStandardMaterial;
   candidate.map?.dispose();
