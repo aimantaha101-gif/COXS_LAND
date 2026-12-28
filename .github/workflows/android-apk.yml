@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - prototype/first-playable
+      - expansion/vehicles-building-world-kit
 
 permissions:
   contents: read
