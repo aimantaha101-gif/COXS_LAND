@@ -15,8 +15,8 @@ export function addCoxBazarMountainSector(scene: THREE.Scene, options: MountainS
   root.name = 'cox-bazar-mountain-sector';
 
   const mat = {
-    rock: new THREE.MeshStandardMaterial({ color: 0x58634b, roughness: 1, flatShading: true }),
-    rockLight: new THREE.MeshStandardMaterial({ color: 0x74745d, roughness: 1, flatShading: true }),
+    rock: new THREE.MeshStandardMaterial({ color: 0x58634b, roughness: 0.96, flatShading: false }),
+    rockLight: new THREE.MeshStandardMaterial({ color: 0x74745d, roughness: 0.96, flatShading: false }),
     soil: new THREE.MeshStandardMaterial({ color: 0x57432e, roughness: 1 }),
     road: new THREE.MeshStandardMaterial({ color: 0x4b4d4a, roughness: 1 }),
     roadEdge: new THREE.MeshStandardMaterial({ color: 0x9b8a68, roughness: 1 }),
@@ -82,37 +82,83 @@ export function addCoxBazarMountainSector(scene: THREE.Scene, options: MountainS
     if (!nearCamp && !nearRoad) treePositions.push({ x, z, scale: 0.72 + random() * 0.75, lean: (random() - 0.5) * 0.18 });
   }
 
-  const trunkGeometry = new THREE.CylinderGeometry(0.16, 0.34, 4.8, 6);
-  const crownGeometry = new THREE.IcosahedronGeometry(1, 1);
+  const trunkGeometry = new THREE.CylinderGeometry(0.12, 0.3, 5.2, 9, 4);
   const trunks = new THREE.InstancedMesh(trunkGeometry, mat.bark, treePositions.length);
-  const crownsA = new THREE.InstancedMesh(crownGeometry, mat.canopyA, treePositions.length);
-  const crownsB = new THREE.InstancedMesh(crownGeometry, mat.canopyB, treePositions.length);
   const dummy = new THREE.Object3D();
   treePositions.forEach((p, i) => {
     const ground = terrainHeight(p.x, p.z);
-    dummy.position.set(p.x, ground + 2.25 * p.scale, p.z);
+    dummy.position.set(p.x, ground + 2.45 * p.scale, p.z);
     dummy.rotation.set(0, random() * Math.PI * 2, p.lean);
     dummy.scale.setScalar(p.scale);
     dummy.updateMatrix();
     trunks.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(p.x, ground + 5.2 * p.scale, p.z);
-    dummy.rotation.set(random() * 0.2, random() * Math.PI * 2, p.lean);
-    dummy.scale.set(2.1 * p.scale, 2.6 * p.scale, 1.9 * p.scale);
-    dummy.updateMatrix();
-    crownsA.setMatrixAt(i, dummy.matrix);
-    dummy.position.y += 0.75 * p.scale;
-    dummy.scale.set(1.55 * p.scale, 1.7 * p.scale, 1.5 * p.scale);
-    dummy.updateMatrix();
-    crownsB.setMatrixAt(i, dummy.matrix);
   });
-  trunks.name = 'dense-jungle-tree-trunks';
-  crownsA.name = 'dense-jungle-canopy-lower';
-  crownsB.name = 'dense-jungle-canopy-upper';
+  trunks.name = 'detailed-jungle-tree-trunks';
   trunks.castShadow = true;
-  crownsA.castShadow = true;
-  crownsB.castShadow = true;
   trunks.receiveShadow = true;
-  root.add(trunks, crownsA, crownsB);
+  root.add(trunks);
+
+  // Individual tapered leaves replace the old two faceted icosahedron crowns.
+  const leafPositions = [0, 0.24, 0.48, 0.72, 0.9, 1];
+  const leafWidths = [0.015, 0.12, 0.19, 0.15, 0.075, 0.002];
+  const leafVertices: number[] = [];
+  const leafIndices: number[] = [];
+  for (let row = 0; row < leafPositions.length; row++) {
+    const y = leafPositions[row];
+    const half = leafWidths[row] * 0.5;
+    leafVertices.push(-half, y, 0, 0, y, 0.035, half, y, 0);
+    if (row < leafPositions.length - 1) {
+      const a = row * 3;
+      leafIndices.push(a, a + 3, a + 1, a + 1, a + 3, a + 4, a + 1, a + 4, a + 2, a + 2, a + 4, a + 5);
+    }
+  }
+  const leafGeometry = new THREE.BufferGeometry();
+  leafGeometry.setAttribute('position', new THREE.Float32BufferAttribute(leafVertices, 3));
+  leafGeometry.setIndex(leafIndices);
+  leafGeometry.computeVertexNormals();
+  const leafMaterials = [
+    new THREE.MeshStandardMaterial({ color: 0x1c5835, roughness: 0.9, side: THREE.DoubleSide }),
+    new THREE.MeshStandardMaterial({ color: 0x286b3c, roughness: 0.88, side: THREE.DoubleSide }),
+    new THREE.MeshStandardMaterial({ color: 0x3c8044, roughness: 0.9, side: THREE.DoubleSide }),
+  ];
+  const leavesPerTree = 58;
+  const leafBatches = leafMaterials.map((material, index) => {
+    const batch = new THREE.InstancedMesh(leafGeometry, material, treePositions.length * leavesPerTree);
+    batch.name = `individual-jungle-leaf-batch-${index}`;
+    batch.castShadow = true;
+    batch.receiveShadow = true;
+    return batch;
+  });
+  const batchCounts = [0, 0, 0];
+  treePositions.forEach((p) => {
+    const ground = terrainHeight(p.x, p.z);
+    for (let leafIndex = 0; leafIndex < leavesPerTree; leafIndex++) {
+      const angle = random() * Math.PI * 2;
+      const radial = 0.55 + random() * 2.0;
+      const height = 4.0 + random() * 3.15;
+      const materialIndex = Math.floor(random() * leafMaterials.length);
+      dummy.position.set(
+        p.x + Math.cos(angle) * radial * p.scale,
+        ground + height * p.scale,
+        p.z + Math.sin(angle) * radial * p.scale,
+      );
+      dummy.rotation.set(
+        0.25 + random() * 0.8,
+        angle + (random() - 0.5) * 0.55,
+        (random() - 0.5) * 0.8,
+      );
+      const length = (0.75 + random() * 0.85) * p.scale;
+      dummy.scale.set(0.85 + random() * 0.55, length, 0.8 + random() * 0.5);
+      dummy.updateMatrix();
+      const batch = leafBatches[materialIndex];
+      batch.setMatrixAt(batchCounts[materialIndex]++, dummy.matrix);
+    }
+  });
+  leafBatches.forEach((batch, index) => {
+    batch.count = batchCounts[index];
+    batch.instanceMatrix.needsUpdate = true;
+    root.add(batch);
+  });
 
   // Winding paved mountain access road, built as a ribbon with raised gravel shoulders.
   const roadPoints = [
