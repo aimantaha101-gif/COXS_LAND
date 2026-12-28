@@ -128,3 +128,29 @@ Android-first: instancing for repeated loungers, benches, poles, signs, windows,
 - Interiors are empty but selected buildings are enterable and have sensible loot spawns.
 - Clouds, sun, haze, sunset and storm states update over time and synchronize with the existing match clock.
 - Mobile performance is measured; no silent downgrade of High quality or regression to protected movement/island systems.
+
+
+## 17. Inland mountain jungle and high-value army camp sector
+The inland side opposite the busy Cox's Bazar town/beach strip must be a dense, elevated jungle-and-hill biome. It is not a small decorative hill patch:
+- Build several connected mountain ridges with visible elevation changes, steep faces, saddles, ravines, rocky outcrops, exposed red-brown soil, erosion channels and forest-covered slopes.
+- The mountain skyline should be visible from town/beach and the sea-facing view, with atmospheric depth. Keep the distant ridge silhouette coherent with the Cox's Bazar coastal setting; do not add snow peaks here.
+- Cover most slopes with dense tropical/subtropical forest: tall broadleaf canopy, bamboo clusters, palms only where ecologically appropriate, ferns, vines, shrubs, roots, leaf litter, mossy shaded rocks and sparse clearings. Forest density must increase away from the developed town strip.
+- Create narrow winding mountain access roads with paved or worn asphalt sections, dirt/gravel shoulders, drainage cuts, retaining walls, switchbacks, steep gradients and safe vehicle turning radii. Roads must be physically drivable and connect the town-side road network to the camp gate.
+- Include small footpaths, stream gullies and natural rock ledges. Use LOD/instancing and preserve mobile performance.
+
+### Army camp on the mountain
+Place a large, high-ground, fenced military-style camp on a mountain shoulder/ridge, not at beach level:
+- Main gate and bilingual warning/identity boards, perimeter fence, guard/watch towers, barracks, command office, armory, supply warehouse, medical room, fuel store, vehicle bay, radio mast, generator and training/open yard.
+- Terrain must support the compound with a leveled terrace, retaining walls and a road approach. Buildings must be enterable in later gameplay integration; keep interior shells empty and loot-ready.
+- Add controlled high-value loot distribution: rare weapons/equipment in the armory, ammunition and tools in the warehouse, medical supplies in the medical room, fuel/repair items in the vehicle bay. Do not put all rare loot in one crate.
+- Add objective hooks for disabling the alarm, unlocking the armory, securing the depot and extracting supplies. Camp loot should be valuable enough to attract rival teams but balanced by its elevation, visibility and approach risk.
+- Guard AI and combat integration are future gameplay tasks; do not populate the visual blockout with fake active NPCs or claim AI is implemented.
+- The camp should be visible as a recognizable landmark from some distant viewpoints, but partly concealed by trees from low approach angles.
+
+## 18. Loot-density geography
+The Cox's Bazar developed/tourist district is the high-density scavenging zone:
+- Hotels, restaurants, markets, shops, storage rooms, bus/vehicle stops, police box, garages and beach-side kiosks have more frequent common-to-rare loot anchors than ordinary forest.
+- The army camp is a separate high-risk, high-value loot zone with specialized loot categories and a controlled rarity budget.
+- The deep jungle and ordinary hills have lower-density survival loot: fruit, wood, stone, herbs, water access and occasional small caches, not the same weapon density as the city/camp.
+- Author spawn points per room/building with clear loot category, tier, respawn policy (normally no respawn during one match), visibility and interaction radius. Prevent loot from floating, clipping, or appearing inside inaccessible geometry.
+- Preserve match fairness: randomize within authored spawn anchors and rarity caps; do not guarantee top-tier weapons to every team.
