@@ -1,4 +1,4 @@
-import { clamp, normalize2D, type Vec2 } from "../types";
+import { clamp, type Vec2 } from "../types";
 import { VEHICLE_SPECS, type VehicleKind } from "./vehicleCatalog";
 
 export interface VehicleInput {
@@ -76,7 +76,7 @@ export function stepVehicle(
       fuel: Math.max(0, previous.fuel - fuelUsed),
       health: clamp(previous.health, 0, 100)
     },
-    velocity: normalize2D({ x: forward.x * speed, z: forward.z * speed }),
+    velocity: { x: forward.x * speed, z: forward.z * speed },
     fuelUsed
   };
 }
