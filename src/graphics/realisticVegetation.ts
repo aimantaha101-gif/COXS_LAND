@@ -154,23 +154,34 @@ export function createDetailedCoconutPalm(
     crown.add(rachis);
 
     const leafCount = 22;
+    // Leaflets are batched into InstancedMeshes (not thousands of individual draw calls).
     for (let side = -1; side <= 1; side += 2) {
+      const batches = leafMaterials.map((material, materialIndex) => {
+        const batch = new THREE.InstancedMesh(leafletGeometries[1], material, leafCount);
+        batch.name = `palm-frond-${frond}-leaflets-${materialIndex}`;
+        batch.castShadow = true;
+        return batch;
+      });
+      let batchCounts = [0, 0, 0, 0];
+      const dummy = new THREE.Object3D();
       for (let j = 0; j < leafCount; j++) {
         const t = (j + 1) / (leafCount + 1);
         const center = rachisCurve.getPoint(t);
+        const materialIndex = Math.floor(random() * leafMaterials.length);
         const leafletLength = (0.72 + Math.sin(t * Math.PI) * 0.5) * (1 - t * 0.34);
-        const leaf = new THREE.Mesh(
-          leafletGeometries[Math.min(2, Math.floor(random() * 3))],
-          leafMaterials[Math.floor(random() * leafMaterials.length)],
-        );
-        leaf.position.copy(center);
-        leaf.rotation.y = angle + side * (0.34 + t * 0.42);
-        leaf.rotation.z = side * (0.22 + t * 0.36);
-        leaf.scale.setScalar(leafletLength);
-        leaf.scale.x *= 0.9 + random() * 0.22;
-        leaf.castShadow = true;
-        crown.add(leaf);
+        const batch = batches[materialIndex];
+        dummy.position.copy(center);
+        dummy.rotation.set(side * (0.22 + t * 0.36), angle + side * (0.34 + t * 0.42), (random() - 0.5) * 0.12);
+        dummy.scale.set(leafletLength * (0.9 + random() * 0.22), leafletLength, leafletLength);
+        dummy.updateMatrix();
+        batch.setMatrixAt(batchCounts[materialIndex]++, dummy.matrix);
       }
+      batches.forEach((batch, index) => {
+        batch.count = batchCounts[index];
+        batch.instanceMatrix.needsUpdate = true;
+        if (batch.count > 0) crown.add(batch);
+        else batch.dispose();
+      });
     }
   }
   tree.add(crown);
