@@ -131,6 +131,7 @@ export function createDetailedCoconutPalm(
   }
 
   const crown = new THREE.Group();
+  crown.name = 'palm-frond-crown';
   crown.position.set(-0.27, 6.45, 0.1);
   const leafletGeometry = makeLeafletGeometry(1.12, 0.27);
   const leafCount = 22;
