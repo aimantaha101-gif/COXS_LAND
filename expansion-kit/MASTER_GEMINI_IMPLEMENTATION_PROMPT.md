@@ -483,7 +483,7 @@ Return a concise but complete report:
 
 Do not overwrite these files or recreate them from scratch. Inspect them once, preserve their useful work, and integrate/fix them into the actual preview:
 
-- src/bangladeshGroundVegetation.ts — instanced coastal grasses, roadside grasses, jungle grasses, sedges, ferns and creeping groundcovers, with biome placement and shader wind.
+- src/bangladeshGroundVegetation.ts — 54 procedural vegetation catalog entries covering coastal grasses, roadside/open-area grasses, jungle grasses, sedges, ferns and creeping groundcovers, with biome placement and shader wind. These are procedural shape variants, not 54 separately photo-scanned botanical meshes.
 - src/saintMartinIslet.ts — separate offshore Saint Martin-inspired islet with coconut palms, Keya/Pandanus-style spiky coastal plants, sandy/rocky shore, small thatched homestead huts, jetty and fishing boat.
 - src/coxBazarCoastalDistrict.ts — paved main street, sidewalks, curbs, drains, faded road markings, mid-rise hotel/restaurant facade archetypes, Bengali/English signboards, police box, static abandoned bus/jeep/car/CNG, sea-facing benches, reclining loungers, umbrellas, Dolphin Mor marine-animal fountain landmark, drifting cloud banks and a 15-minute preview day/night lighting cycle.
 - src/coxBazarMountainSector.ts — mountain ridges, dense instanced jungle trees, mountain access road and visual Army Camp blockout.
