@@ -130,15 +130,11 @@ export function createDetailedCoconutPalm(
 
   const crown = new THREE.Group();
   crown.position.set(-0.27, 6.45, 0.1);
-  const leafletGeometries = [
-    makeLeafletGeometry(0.9, 0.22),
-    makeLeafletGeometry(1.12, 0.27),
-    makeLeafletGeometry(1.32, 0.3),
-  ];
+  const leafletGeometry = makeLeafletGeometry(1.12, 0.27);
   const leafCount = 22;
   const totalLeafletCapacity = 11 * 2 * leafCount;
   const leafletBatches = leafMaterials.map((material, index) => {
-    const batch = new THREE.InstancedMesh(leafletGeometries[1], material, totalLeafletCapacity);
+    const batch = new THREE.InstancedMesh(leafletGeometry, material, totalLeafletCapacity);
     batch.name = `palm-individual-leaflet-batch-${index}`;
     batch.castShadow = true;
     return batch;
