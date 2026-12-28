@@ -60,3 +60,17 @@ This manifest contains real-world visual references for modeling. It is not proo
 - Do not hotlink images from third-party websites in the running game. Download only after checking license/permission, store local optimized copies under public/assets/references/ or public/assets/textures/, and add an attribution/license file.
 - Wikimedia CC BY-SA assets require attribution and share-alike compliance. Non-commercial/unknown-license/stock/paywalled sources must remain research references only unless written permission is obtained.
 - Keep the actual 3D building, road, plant, rock and island meshes original and game-ready. Avoid fake signs, gibberish Bangla, or invented claims of exact reproduction.
+
+
+## Direct image URLs for Gemini reference loading
+
+These are direct image endpoints where available. They are provided so the asset workflow can load the actual photo for visual comparison. The license/permission rules above still apply; direct accessibility is not permission to ship the file in the game.
+
+- Dolphin Square 02: https://commons.wikimedia.org/wiki/Special:FilePath/Dolphin_Square,_Cox%27s_Bazar_02.jpg
+- Dolphin Square 05: https://commons.wikimedia.org/wiki/Special:FilePath/Dolphin_Square,_Cox%27s_Bazar_05.jpg
+- Kolatoli Mor hotel/roundabout photo: https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Kolatoli_Mor%2C_Cox%27s_Bazar_in_2019.jpg/1200px-Kolatoli_Mor%2C_Cox%27s_Bazar_in_2019.jpg
+- Cox's Bazar bilingual street sign photo: https://upload.wikimedia.org/wikipedia/commons/a/ad/City_of_Cox%27s_Bazar_in_2019.38.jpg
+- Saint Martin's Keya / Pandanus shoreline: https://www.thedailystar.net/sites/default/files/styles/big_1/public/images/2021/11/29/sant-martin-1.jpg
+- Sitakunda Chandranath Hill: https://vromonguide.com/wp-content/uploads/Chandranath-Hill-Sitakunda-800x445.jpg
+- Alutila official tourism center gallery: https://alutila.dc-khagrachhari.gov.bd/gallery/image6.jpg
+- Sajek misty hills: https://media.prothomalo.com/prothomalo%2Fimport%2Fmedia%2F2019%2F08%2F13%2Fdd6026fe6833cf7259b4e7f82b4d8ffe-5d52bb433181a.jpg
