@@ -161,6 +161,55 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
     for (let i = 0; i < 3; i++) addBox('rooftop-utility-pipe', b.x - b.w * 0.3 + i * 0.35, ground + totalHeight + 0.5, b.z + b.d * 0.25, 0.08, 0.9, 0.08, metal, false);
   });
 
+
+  // Dolphin Mor / Kolatoli Square signature roundabout and marine-animal fountain.
+  const squareX = -31.2;
+  const squareZ = 27.5;
+  const squareY = terrainHeight(squareX, squareZ) + 0.16;
+  const roundaboutBase = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 4.2, 0.42, 32), curb);
+  roundaboutBase.name = 'dolphin-mor-circular-traffic-island';
+  roundaboutBase.position.set(squareX, squareY, squareZ);
+  roundaboutBase.receiveShadow = true;
+  root.add(roundaboutBase);
+  const fountainRock = new THREE.Mesh(new THREE.DodecahedronGeometry(2.35, 1), new THREE.MeshStandardMaterial({ color: 0x8c887a, roughness: 1, flatShading: true }));
+  fountainRock.position.set(squareX, squareY + 1.15, squareZ);
+  fountainRock.scale.set(1.25, 0.72, 1.1);
+  fountainRock.castShadow = true;
+  root.add(fountainRock);
+  const marineStone = new THREE.MeshStandardMaterial({ color: 0x477e91, roughness: 0.75, metalness: 0.08 });
+  const marineLight = new THREE.MeshStandardMaterial({ color: 0xb2c2c0, roughness: 0.82 });
+  for (let i = 0; i < 3; i++) {
+    const angle = (i / 3) * Math.PI * 2 - 0.4;
+    const fish = new THREE.Group();
+    fish.position.set(squareX + Math.cos(angle) * 0.55, squareY + 2.35 + (i % 2) * 0.18, squareZ + Math.sin(angle) * 0.55);
+    fish.rotation.y = angle;
+    fish.rotation.z = -0.22 - (i % 2) * 0.12;
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), marineStone);
+    body.scale.set(1.75, 0.72, 0.68);
+    fish.add(body);
+    const dorsal = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.85, 5), marineLight);
+    dorsal.position.set(-0.05, 0.52, 0);
+    dorsal.rotation.z = -0.18;
+    fish.add(dorsal);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.9, 5), marineStone);
+    tail.position.set(-1.0, 0.05, 0);
+    tail.rotation.z = Math.PI / 2;
+    fish.add(tail);
+    const sideFin = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.58, 5), marineLight);
+    sideFin.position.set(0.05, -0.18, 0.4);
+    sideFin.rotation.x = Math.PI / 2;
+    fish.add(sideFin);
+    fish.traverse(object => { if (object instanceof THREE.Mesh) object.castShadow = true; });
+    root.add(fish);
+  }
+  const fountainRing = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.055, 6, 36), marineLight);
+  fountainRing.position.set(squareX, squareY + 0.65, squareZ);
+  fountainRing.rotation.x = Math.PI / 2;
+  root.add(fountainRing);
+  const squareSign = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.85), new THREE.MeshStandardMaterial({ map: makeSignTexture(['ডলফিন মোড়', 'DOLPHIN MOR • KOLATOLI'], '#245a78'), side: THREE.DoubleSide }));
+  squareSign.position.set(squareX, squareY + 4.0, squareZ + 3.7);
+  root.add(squareSign);
+
   // Police box and clearly readable bilingual road sign.
   const policeX = 31.5;
   const policeZ = 23.5;
@@ -294,6 +343,8 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
       cloud.add(sphere);
     }
     cloud.position.set(baseX, baseY, baseZ);
+    cloud.userData.baseX = baseX;
+    cloud.userData.baseZ = baseZ;
     cloudRoot.add(cloud);
   }
   scene.add(cloudRoot);
@@ -305,7 +356,7 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
       const cycle = (elapsedSeconds % 900) / 900;
       const angle = cycle * Math.PI * 2 - Math.PI / 2;
       const daylight = Math.max(0, Math.sin(angle));
-      const twilight = Math.max(0, 1 - Math.abs(daylight) * 2.2);
+      const twilight = Math.max(0, 1 - Math.abs(Math.sin(angle)) * 5);
       const nightColor = new THREE.Color(0x101d35);
       const dayColor = new THREE.Color(0x8dc9e3);
       const sunsetColor = new THREE.Color(0xe99a68);
@@ -317,8 +368,9 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
       sun.intensity = 0.08 + daylight * 2.0 + twilight * 0.22;
       sun.color.copy(new THREE.Color(0xffd3a0).lerp(new THREE.Color(0xfff1d2), daylight));
       cloudRoot.children.forEach((cloud, index) => {
-        cloud.position.x += 0.0018 * (1 + (index % 3) * 0.22);
-        if (cloud.position.x > 112) cloud.position.x = -112;
+        const baseX = Number(cloud.userData.baseX ?? cloud.position.x);
+        cloud.position.x = ((baseX + elapsedSeconds * (0.32 + (index % 3) * 0.06) + 112) % 224) - 112;
+        cloud.position.z = Number(cloud.userData.baseZ ?? cloud.position.z) + Math.sin(elapsedSeconds * 0.025 + index) * 0.35;
       });
     },
   };
