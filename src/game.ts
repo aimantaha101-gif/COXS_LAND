@@ -8,6 +8,7 @@ import { addCoxBazarCoastalDistrict } from './coxBazarCoastalDistrict';
 import { applyGraphicsQuality, AdaptiveResolutionController } from './graphics/graphicsQuality';
 import { createDetailedCoconutPalm } from './graphics/realisticVegetation';
 import { createDetailedTerrainMaterial } from './graphics/materialLibrary';
+import { createDetailedPlayerCharacter } from './graphics/characterRenderer';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -119,23 +120,9 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   addSaintMartinStyleIslet(scene);
   const coastalDistrict = addCoxBazarCoastalDistrict(scene, terrainHeight, sun);
 
-  const player = new THREE.Group();
-  const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x315d79, roughness: 0.82 });
-  const skinMaterial = new THREE.MeshStandardMaterial({ color: 0xc98e69, roughness: 0.9 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.55, 0.9, 4, 8), bodyMaterial);
-  body.position.y = 1.05;
-  body.castShadow = true;
-  player.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 10, 8), skinMaterial);
-  head.position.y = 2.12;
-  head.castShadow = true;
-  player.add(head);
-  const pack = new THREE.Mesh(
-    new THREE.BoxGeometry(0.62, 0.72, 0.28),
-    new THREE.MeshStandardMaterial({ color: 0x8b633a, roughness: 1 }),
-  );
-  pack.position.set(0, 1.12, 0.52);
-  player.add(pack);
+  const playerCharacter = createDetailedPlayerCharacter();
+  const player = playerCharacter.root;
+  const body = playerCharacter.torso;
   scene.add(player);
 
   const target = new THREE.Vector3(0, 1.5, 0);
@@ -175,10 +162,12 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
       player.position.z += dz * speed * delta;
       yaw = Math.atan2(dx, dz);
       player.rotation.y = yaw;
-      body.position.y = 1.05 + Math.sin(now * 0.014) * 0.07 * magnitude;
+      body.position.y = 1.39 + Math.sin(now * 0.014) * 0.035 * magnitude;
     } else {
-      body.position.y = THREE.MathUtils.damp(body.position.y, 1.05, 8, delta);
+      body.position.y = THREE.MathUtils.damp(body.position.y, 1.39, 8, delta);
     }
+
+    playerCharacter.update(now / 1000, magnitude > 0.08);
 
     const distance = Math.hypot(player.position.x, player.position.z);
     if (distance > 47) {
