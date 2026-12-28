@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import type { MutableRefObject } from 'react';
 import { addCoxBazarMountainSector } from './coxBazarMountainSector';
 import { createCoxBazarLootAnchors } from './coxBazarLootZones';
+import { addBangladeshGroundVegetation } from './bangladeshGroundVegetation';
+import { addSaintMartinStyleIslet } from './saintMartinIslet';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -127,6 +129,8 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   addCoxBazarMountainSector(scene, { terrainHeight });
   // Dense tourist-district scavenging and separate high-risk mountain-camp loot anchors.
   scene.userData.lootAnchors = createCoxBazarLootAnchors(terrainHeight);
+  const groundVegetation = addBangladeshGroundVegetation(scene, terrainHeight);
+  addSaintMartinStyleIslet(scene);
 
   const player = new THREE.Group();
   const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x315d79, roughness: 0.82 });
@@ -169,6 +173,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     if (!alive) return;
     frame = requestAnimationFrame(animate);
     const delta = Math.min((now - previous) / 1000, 0.04);
+    groundVegetation.update(now / 1000);
     previous = now;
 
     const moveX = input.current.x;
