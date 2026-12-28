@@ -5,3 +5,4 @@ export * from "./skyAndDistantMountains";
 export * from "./canalNetwork";
 export * from "./riverRenderProfile";
 export * from "./matchClock";
+export * from "./oceanRenderProfile";
