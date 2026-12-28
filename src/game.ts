@@ -7,6 +7,7 @@ import { addSaintMartinStyleIslet } from './saintMartinIslet';
 import { addCoxBazarCoastalDistrict } from './coxBazarCoastalDistrict';
 import { applyGraphicsQuality, AdaptiveResolutionController } from './graphics/graphicsQuality';
 import { createDetailedCoconutPalm } from './graphics/realisticVegetation';
+import { createDetailedTerrainMaterial } from './graphics/materialLibrary';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -94,7 +95,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   terrainGeometry.computeVertexNormals();
   const terrain = new THREE.Mesh(
     terrainGeometry,
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, flatShading: false }),
+    createDetailedTerrainMaterial(),
   );
   terrain.receiveShadow = true;
   scene.add(terrain);
