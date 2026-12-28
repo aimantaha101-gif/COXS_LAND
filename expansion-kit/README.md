@@ -48,3 +48,13 @@ The RUN button must toggle persistent auto-forward, not send a one-frame movemen
 - Do not replace current Package 02/03 files with older prototype files.
 - Do not create final character or vehicle art; owner will direct those later.
 - Mobile-first: instanced foliage, capped shadows, no real-time reflections, distance-based density.
+
+## Offshore ocean, fishing and small islands
+Use `OCEAN_RENDER_PROFILE` and `OFFSHORE_ISLANDS` from `src/world/oceanRenderProfile.ts`. Extend the swim boundary far enough to explore offshore waters, but retain a clear outer-world boundary and stamina/safety feedback. Add at least one small reachable tropical islet with a beach/rocky shore, landing space, fishing spots and a modest resource/loot loop. Boat travel should make offshore exploration practical. Ocean visuals need layered wave motion, changing wave directions/scales, foam at crests and shorelines, sun-glitter highlights and moving specular bands; avoid a flat plane with a simple scrolling texture. Use layered normal maps and LOD waves for Android, not costly reflection/refraction passes.
+
+## Survival interactions: harvesting, digging, wildlife and burial
+- Use `applyResourceAction` and `TREE_FELLING_RULES` from `src/gameplay/resourceActions.ts`. Players need to chop trees with an axe; trees leave stumps and yield wood/fiber. Building placement should reject tree-occupied footprints until trees are cleared.
+- Add shovel-based digging and filling with persistent, bounded terrain deformation. Holes must not be allowed under roads, building foundations or underwater. Digging/filling must cost time and resources.
+- Use `chooseScavengerDecision` and `HYENA_BEHAVIOR` from `src/gameplay/wildlifeScavenging.ts`. Hyenas investigate unburied remains mostly at night, approach/scavenge, and flee from nearby living players. Keep this non-graphic and avoid surprise spawns inside the camera view. Hyenas are wildlife AI, not an excuse for gore.
+- Use `completeBurial` and `BURIAL_RULES` from `src/gameplay/burialSystem.ts`. A player can use a shovel and soil to bury remains through a timed interaction; buried remains stop attracting scavengers.
+- Keep all systems deterministic, saveable, server-authoritative when multiplayer is added, and performant on Android. Do not claim multiplayer synchronization exists in this single-player integration.
