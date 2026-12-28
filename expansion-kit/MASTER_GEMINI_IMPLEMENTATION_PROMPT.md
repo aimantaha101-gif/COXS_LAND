@@ -475,3 +475,35 @@ Return a concise but complete report:
 - Exact next action the owner must take, if any.
 
 **Start implementing now. Do not respond with another long plan or ask the owner to approve each section. Preserve the existing project and make the best complete implementation possible within the current workspace.**
+
+
+---
+
+## ADDENDUM — CURRENT COX'S BAZAR ENVIRONMENT CODE ALREADY ADDED TO THIS BRANCH
+
+Do not overwrite these files or recreate them from scratch. Inspect them once, preserve their useful work, and integrate/fix them into the actual preview:
+
+- src/bangladeshGroundVegetation.ts — instanced coastal grasses, roadside grasses, jungle grasses, sedges, ferns and creeping groundcovers, with biome placement and shader wind.
+- src/saintMartinIslet.ts — separate offshore Saint Martin-inspired islet with coconut palms, Keya/Pandanus-style spiky coastal plants, sandy/rocky shore, small thatched homestead huts, jetty and fishing boat.
+- src/coxBazarCoastalDistrict.ts — paved main street, sidewalks, curbs, drains, faded road markings, mid-rise hotel/restaurant facade archetypes, Bengali/English signboards, police box, static abandoned bus/jeep/car/CNG, sea-facing benches, reclining loungers, umbrellas, Dolphin Mor marine-animal fountain landmark, drifting cloud banks and a 15-minute preview day/night lighting cycle.
+- src/coxBazarMountainSector.ts — mountain ridges, dense instanced jungle trees, mountain access road and visual Army Camp blockout.
+- src/coxBazarLootZones.ts — authored urban and Army Camp loot spawn anchors.
+- expansion-kit/COX_BAZAR_IMAGE_REFERENCE_MANIFEST.md — reference sources, license notes and download policy.
+- expansion-kit/COXS_BAZAR_DOLPHIN_MOR_ENVIRONMENT_SPEC.md — full visual/gameplay specification.
+
+### Critical integration and quality work
+1. Preserve the existing main branch. Work only on expansion/vehicles-building-world-kit or the current AI Studio workspace.
+2. Do not call the current city/plant/sky code production-ready. It is a first detailed procedural blockout and needs a visual pass, typecheck, performance check and collision integration.
+3. Fix terrain height/biome blending so mountain trees and buildings sit on real terrain and never float or appear below the ocean surface.
+4. The current offshore Saint Martin-style islet is a distant visual blockout. The current player movement clamp and water traversal do not yet make it reachable. Implement swim/boat traversal and collision before claiming it is reachable.
+5. The current 15-minute sky cycle is a preview cycle, not yet driven by the real match clock. Connect it to the authoritative match clock and selected 10–20 minute match length; exactly half of match time must be daylight and half night, with smooth sunrise/sunset.
+6. The city facade geometry is procedural archetypes, not exact 1:1 replicas of every real hotel/restaurant. Use the image manifest to compare selected buildings, collect multiple angle references, then tune each important facade's floor count, width, balconies, color, signage and frontage. Do not label a building as an exact replica without evidence.
+7. The image manifest includes both licensed and reference-only photographs. Do not copy/paywall/hotlink unlicensed images. Only download a binary image into the game if its game-use license is verified and attribution/share-alike obligations are recorded. Reference-only photos are for visual modeling, not texture files.
+8. Add detailed Casuarina/Jhau Bon trees, actual species-distinct broadleaf and bamboo assets, improved grass species models, terrain-ground blending, cloud shadows, sky weather states and proper coastal waterline.
+9. Add real collision proxies for the roads, building blocks, abandoned vehicles, benches, loungers, islet and Army Camp. Do not leave the player walking through scenery.
+10. Add LOD/instancing/distance culling, keep High quality intact, and profile on Android. Do not claim a performance number unless measured.
+11. Update the preview and inspect all views: from the sea, from the beach toward town, from Dolphin Mor toward the beach, from the inland hill toward town, and from the islet toward the main coast.
+12. Run one consolidated typecheck and production build. Report actual results and remaining work. Do not burn credits on repeated plans or audits.
+
+### Photo references versus actual 3D assets
+The owner requests real photos be used directly. Use real photos as reference inputs and, only when licensed, as distant background/billboard or material references. For playable close-up geometry, create 3D buildings, plants, terrain, props and island assets based on those references. A flat photograph pasted onto a close-up building or hill is not a faithful 3D reconstruction and must not be presented as one.
