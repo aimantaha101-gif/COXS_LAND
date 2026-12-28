@@ -7,3 +7,6 @@ export * from "./world";
 export * from "./controls";
 export * from "./gameplay";
 export * from "./combat";
+export * from "./vehicles/armoredVehicleCatalog";
+export * from "./gameplay/teamVictory";
+export * from "./world/armyCampRaid";
