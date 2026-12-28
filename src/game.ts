@@ -103,10 +103,15 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   terrain.receiveShadow = true;
   scene.add(terrain);
 
+  const coastalPalms: THREE.Group[] = [];
   for (let i = 0; i < 22; i++) {
     const angle = (i / 22) * Math.PI * 2 + 0.2;
     const radius = 28 + (i % 4) * 4;
-    createDetailedCoconutPalm(scene, Math.cos(angle) * radius, Math.sin(angle) * radius, terrainHeight(Math.cos(angle) * radius, Math.sin(angle) * radius), 0.72 + (i % 3) * 0.13, 900 + i);
+    const x = Math.cos(angle) * radius;
+    const z = Math.sin(angle) * radius;
+    coastalPalms.push(createDetailedCoconutPalm(
+      scene, x, z, terrainHeight(x, z), 0.72 + (i % 3) * 0.13, 900 + i,
+    ));
   }
   for (let i = 0; i < 16; i++) {
     const angle = i * 2.399;
@@ -151,6 +156,10 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     const delta = Math.min((now - previous) / 1000, 0.04);
     groundVegetation.update(now / 1000);
     coastalWater.update(now / 1000);
+    coastalPalms.forEach((palm, index) => {
+      const crown = palm.getObjectByName('palm-frond-crown');
+      if (crown) crown.rotation.z = Math.sin(now * 0.00048 + index * 1.7) * 0.028;
+    });
     coastalDistrict.update(now / 1000);
     previous = now;
 
