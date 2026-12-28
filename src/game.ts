@@ -4,6 +4,7 @@ import { addCoxBazarMountainSector } from './coxBazarMountainSector';
 import { createCoxBazarLootAnchors } from './coxBazarLootZones';
 import { addBangladeshGroundVegetation } from './bangladeshGroundVegetation';
 import { addSaintMartinStyleIslet } from './saintMartinIslet';
+import { addCoxBazarCoastalDistrict } from './coxBazarCoastalDistrict';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -13,6 +14,10 @@ function terrainHeight(x: number, z: number) {
   const distance = Math.sqrt(x * x + z * z);
   const hills = Math.sin(x * 0.13) * 1.5 + Math.cos(z * 0.11) * 1.25 + Math.sin((x + z) * 0.08) * 0.8;
   const centerRise = Math.max(0, 1 - distance / 52) * 3.2;
+  const ridgeA = 12 * Math.exp(-(((x + 13) / 15) ** 2 + ((z + 38) / 14) ** 2));
+  const ridgeB = 16 * Math.exp(-(((x - 2) / 18) ** 2 + ((z + 43) / 16) ** 2));
+  const ridgeC = 10 * Math.exp(-(((x - 17) / 14) ** 2 + ((z + 37) / 13) ** 2));
+  if (z < -18 && x > -38 && x < 38 && z > -60) return -1.5 + hills + Math.max(ridgeA, ridgeB, ridgeC);
   return distance > 52 ? -4 : -1.5 + hills + centerRise;
 }
 
@@ -102,7 +107,8 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     const d = Math.sqrt(x * x + z * z);
     const y = terrainHeight(x, z);
     positions.setY(i, y);
-    const color = d > 39 ? sand : (y > 2.1 ? high : grass);
+    const inMountainBelt = z < -18 && Math.abs(x) < 40;
+    const color = inMountainBelt ? (y > 6 ? high : grass) : (d > 39 ? sand : (y > 2.1 ? high : grass));
     colors.push(color.r, color.g, color.b);
   }
   terrainGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
@@ -131,6 +137,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   scene.userData.lootAnchors = createCoxBazarLootAnchors(terrainHeight);
   const groundVegetation = addBangladeshGroundVegetation(scene, terrainHeight);
   addSaintMartinStyleIslet(scene);
+  const coastalDistrict = addCoxBazarCoastalDistrict(scene, terrainHeight, sun);
 
   const player = new THREE.Group();
   const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x315d79, roughness: 0.82 });
@@ -174,6 +181,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     frame = requestAnimationFrame(animate);
     const delta = Math.min((now - previous) / 1000, 0.04);
     groundVegetation.update(now / 1000);
+    coastalDistrict.update(now / 1000);
     previous = now;
 
     const moveX = input.current.x;
