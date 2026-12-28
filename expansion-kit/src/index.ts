@@ -6,3 +6,4 @@ export * from "./environment";
 export * from "./world";
 export * from "./controls";
 export * from "./gameplay";
+export * from "./combat";
