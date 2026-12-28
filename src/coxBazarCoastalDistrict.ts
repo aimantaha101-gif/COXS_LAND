@@ -348,6 +348,12 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
     cloudRoot.add(cloud);
   }
   scene.add(cloudRoot);
+  const nightColor = new THREE.Color(0x101d35);
+  const dayColor = new THREE.Color(0x8dc9e3);
+  const sunsetColor = new THREE.Color(0xe99a68);
+  const skyColor = new THREE.Color(0x8dc9e3);
+  const warmSun = new THREE.Color(0xffd3a0);
+  const brightSun = new THREE.Color(0xfff1d2);
 
   scene.add(root);
   return {
@@ -357,16 +363,13 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
       const angle = cycle * Math.PI * 2 - Math.PI / 2;
       const daylight = Math.max(0, Math.sin(angle));
       const twilight = Math.max(0, 1 - Math.abs(Math.sin(angle)) * 5);
-      const nightColor = new THREE.Color(0x101d35);
-      const dayColor = new THREE.Color(0x8dc9e3);
-      const sunsetColor = new THREE.Color(0xe99a68);
-      const skyColor = nightColor.clone().lerp(dayColor, Math.pow(daylight, 0.55));
+      skyColor.copy(nightColor).lerp(dayColor, Math.pow(daylight, 0.55));
       if (twilight > 0.12) skyColor.lerp(sunsetColor, twilight * 0.48);
       scene.background = skyColor;
       if (scene.fog instanceof THREE.Fog) scene.fog.color.copy(skyColor);
       sun.position.set(Math.cos(angle) * 48, Math.max(-8, Math.sin(angle) * 58), 25);
       sun.intensity = 0.08 + daylight * 2.0 + twilight * 0.22;
-      sun.color.copy(new THREE.Color(0xffd3a0).lerp(new THREE.Color(0xfff1d2), daylight));
+      sun.color.copy(warmSun).lerp(brightSun, daylight);
       cloudRoot.children.forEach((cloud, index) => {
         const baseX = Number(cloud.userData.baseX ?? cloud.position.x);
         cloud.position.x = ((baseX + elapsedSeconds * (0.32 + (index % 3) * 0.06) + 112) % 224) - 112;
