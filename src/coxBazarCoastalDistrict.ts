@@ -348,6 +348,13 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
     cloudRoot.add(cloud);
   }
   scene.add(cloudRoot);
+  const sunDisc = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe2a5 }));
+  sunDisc.name = 'visible-moving-sun-disc';
+  const sunHalo = new THREE.Mesh(new THREE.SphereGeometry(4.2, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffdca0, transparent: true, opacity: 0.18, depthWrite: false }));
+  sunHalo.name = 'visible-sun-soft-halo';
+  const moonDisc = new THREE.Mesh(new THREE.SphereGeometry(1.55, 14, 10), new THREE.MeshBasicMaterial({ color: 0xcbd9ec }));
+  moonDisc.name = 'night-moon-disc';
+  scene.add(sunHalo, sunDisc, moonDisc);
   const nightColor = new THREE.Color(0x101d35);
   const dayColor = new THREE.Color(0x8dc9e3);
   const sunsetColor = new THREE.Color(0xe99a68);
@@ -368,6 +375,12 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
       scene.background = skyColor;
       if (scene.fog instanceof THREE.Fog) scene.fog.color.copy(skyColor);
       sun.position.set(Math.cos(angle) * 48, Math.max(-8, Math.sin(angle) * 58), 25);
+      sunDisc.position.copy(sun.position).multiplyScalar(1.62);
+      sunHalo.position.copy(sunDisc.position);
+      moonDisc.position.copy(sun.position).multiplyScalar(-1.55);
+      sunDisc.visible = daylight > 0.01;
+      sunHalo.visible = daylight > 0.01;
+      moonDisc.visible = daylight < 0.05;
       sun.intensity = 0.08 + daylight * 2.0 + twilight * 0.22;
       sun.color.copy(warmSun).lerp(brightSun, daylight);
       cloudRoot.children.forEach((cloud, index) => {
