@@ -1,28 +1,28 @@
 # AI Collaboration Protocol — Gemini, Claude and ChatGPT
 
 ## Source of truth
-GitHub branch `prototype/first-playable` is the active prototype. `main` is not to be changed unless the owner explicitly approves. Before editing, inspect the branch name and recent commits.
+Use the selective reading and source hierarchy in `docs/knowledge/00_START_HERE.md`. Actual source code and current branch establish what exists; test logs establish what passes; specifications establish intended behavior.
+
+The documentation branch is `docs/knowledge-base`; the code prototype branch used as its base is `prototype/first-playable`. Do not assume a Google AI Studio workspace is synced with either branch. Never modify `main` without explicit owner approval.
 
 ## Task protocol
-For each task:
-1. Read `docs/master/00_MASTER_INSTRUCTIONS.md`, `06_MILESTONES_AND_STATUS.md`, and the relevant specification.
-2. Inspect the actual code and identify dependencies.
-3. Give a short plan and acceptance criteria.
-4. Change only the files required for that task.
-5. Run checks and report raw errors accurately.
-6. Summarize changed files and update status/changelog.
-7. Do not start another milestone without passing the current acceptance gate.
+1. Read the knowledge-base start file, current-state file, master instructions and the one relevant package specification.
+2. Inspect the actual current branch/commit and relevant source files.
+3. Report any mismatch before editing.
+4. Propose one bounded task and acceptance criteria.
+5. Change only the files needed for that task.
+6. Run relevant checks and report exact evidence.
+7. Update status/changelog once.
+8. Stop and wait for owner review.
 
-## Gemini prompt discipline
-Do not ask Gemini to redesign the whole project in one prompt. Ask it to inspect first, then fix one bounded task. Preserve all current features. Require it to show test results and not claim unrun checks.
+## Gemini
+Use Gemini for the imported project, preview and implementation tasks. Avoid repeating broad audits when no source change has occurred. Do not assume the preview is visually inspected if tools only inspect source or HTTP response.
 
-## Claude review use
-Use Claude for an independent review only when a concrete question exists (e.g., code review, build error, asset pipeline). Do not spend credits on repeated full-project audits. If asked to review, provide only the relevant source files and exact error/logs where possible.
+## Claude
+Use Claude only for a concrete independent review, error diagnosis or asset-pipeline question. Supply the exact diff/log and relevant files; do not pay for a duplicate full-project audit.
+
+## ChatGPT
+Use ChatGPT to maintain the project knowledge base, inspect GitHub, draft bounded specifications/prompts and review results. Avoid duplicating Gemini's work.
 
 ## Owner approval required
-- Changing engine/framework.
-- Modifying `main` or merging branches.
-- Removing/replacing major features.
-- Adding paid APIs/services or online accounts.
-- Adding large asset packs or changing licence strategy.
-- Release signing, monetization or multiplayer.
+Engine/framework changes; modifying or merging into `main`; destructive rewrites; replacing major assets; paid services/accounts; multiplayer; monetization; release signing; broad dependency upgrades.

@@ -1,18 +1,17 @@
-# COX'S LAND — First Playable Prototype
+# COX'S LAND — 3D Tropical Island Survival Game
 
-A mobile-first 3D tropical-island survival game prototype built with React, TypeScript, Three.js, Vite and Capacitor.
+COX'S LAND is an Android-first, single-player third-person tropical island survival game prototype built with React, TypeScript, Three.js, Vite and Capacitor.
 
-## Current playable scope
-- Low-poly tropical island, beach, ocean, palms and rocks
-- Placeholder third-person player
-- Touch joystick and run control
-- Follow camera
+## Start here
+Read `docs/knowledge/00_START_HERE.md` first. It links the product specification, 12-package roadmap, AI workflow, current-state evidence and detailed Package 02/03 specifications.
 
-## Run locally
-1. Install Node.js 22 or newer.
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Run `npm run build` for the production/type check.
+## Technology
+- React + TypeScript + Vite — application shell and HUD
+- Three.js — 3D world and game loop
+- Capacitor — Android wrapper
+- GitHub — source and project knowledge
 
-## Project truth
-This is an early exploration prototype, not a finished survival game. No successful production build, Android device test, or APK build is claimed until CI/device evidence is recorded. See `docs/master/PROJECT_STATUS.md`.
+## Important
+This is an early prototype, not a finished survival game. The current GitHub source and the Google AI Studio imported workspace have a reported mismatch. Do not sync blindly. See `docs/knowledge/05_CURRENT_STATE_AND_TRUTH.md`.
+
+Build and APK status must be verified from actual command output and CI artifacts. A preview HTTP 200 does not prove gameplay or Android readiness.
