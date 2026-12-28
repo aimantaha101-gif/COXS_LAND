@@ -17,7 +17,7 @@ function terrainHeight(x: number, z: number) {
   const ridgeA = 12 * Math.exp(-(((x + 13) / 15) ** 2 + ((z + 38) / 14) ** 2));
   const ridgeB = 16 * Math.exp(-(((x - 2) / 18) ** 2 + ((z + 43) / 16) ** 2));
   const ridgeC = 10 * Math.exp(-(((x - 17) / 14) ** 2 + ((z + 37) / 13) ** 2));
-  if (z < -18 && x > -38 && x < 38 && z > -60) return -1.5 + hills + Math.max(ridgeA, ridgeB, ridgeC);
+  if (z < -18 && x > -38 && x < 38 && z > -60) return Math.max(-0.4, -1.5 + hills + Math.max(ridgeA, ridgeB, ridgeC));
   return distance > 52 ? -4 : -1.5 + hills + centerRise;
 }
 
