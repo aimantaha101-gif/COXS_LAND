@@ -17,7 +17,7 @@ Read `docs/knowledge/00_START_HERE.md` and follow its selective reading order. T
 ## Branch and safety rules
 - Inspect and report the current branch and commit before editing.
 - The documentation branch `docs/knowledge-base` is separate from the code prototype branch `prototype/first-playable`.
-- Never modify or merge into `main) without explicit owner approval.
+- Never modify or merge into `main` without explicit owner approval.
 - Never sync a Google AI Studio workspace blindly if its files differ from GitHub.
 - Preserve existing files and working behavior. Ask before destructive changes, broad dependency changes, paid services, release signing, multiplayer or major asset replacement.
 
