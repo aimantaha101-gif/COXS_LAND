@@ -115,3 +115,21 @@ COX'S LAND is a team-based survival game. Teams build and defend camps; enemy te
 - Add patrol/alert behavior and valuable but balanced supplies at the army camp. The fire station should offer rescue/utility supplies and a few objectives, not function as a free combat loot chest.
 - Keep the volcano as a distant horizon landmark with a subtle night glow/smoke effect. Do not turn it into a playable volcano or move it onto the main island.
 - Integrate all pickups, tools, POIs, interaction prompts, inventory icons, sound/VFX and save state into existing systems. Do not create parallel inventory or interaction systems.
+
+## N. Major army camp raid and rare armored vehicle
+- Replace the small generic army camp with one large, visually imposing high-risk military compound on inland high ground. Use `ARMY_CAMP_RAID_PROFILE`, `ARMY_CAMP_LOOT` and the expanded Army Camp entry in `world/poiCatalog.ts`.
+- Include a broad outer patrol area, perimeter fence, multiple watchtowers, barracks, command building, reinforced armory, large food/water depot, medical store, warehouse, vehicle yard, dedicated tank bay, fuel depot, radio mast and extraction gate. Build distinct interior spaces and readable loot containers, not one empty warehouse.
+- The camp must be much harder than ordinary settlements. Add staged security awareness, patrol routes, alarm activation, search behavior and one delayed reinforcement wave. Do not spawn endless guards. Guards and objectives should be challenging but fair and telegraphed.
+- Keep ordinary weapons available in other parts of the island. Concentrate rare heavy weapons, large food/water stocks, medical supplies and valuable team equipment in the camp. Use finite loot, locked armory access and separate objectives so teams must explore and take risks.
+- A raid is not complete merely by opening a crate: supplies must be carried by players or loaded into a vehicle and extracted through a contested exit. Rival teams can interrupt extraction. Balance rewards so one raid does not guarantee an automatic win.
+- Add the rare Island Armored Tank using `vehicles/armoredVehicleCatalog.ts`. It spawns only in the camp tank bay, needs a rare key/access objective, has limited fuel, restricted terrain, slow handling, loud engine that reveals its location, limited seats/cargo and scarce repair parts. Make it powerful but not invincible; no realistic tank operation or real-world specifications are needed.
+
+## O. Definitive team-survival win condition
+- Import `gameplay/teamVictory.ts`. The core mode is Team Survival / Last Team Standing, not free-for-all.
+- Support up to 5 teams with 2 players each (10 participants total); vacant player slots can be filled by bots. Team members cooperate, share supplies and win together.
+- Victory belongs to the last surviving team. Example: if two teammates enter and both survive as the final team, both players are winners. If four teams enter and three teams are eliminated, the remaining team wins; if both members are alive, both win.
+- A player eliminated during the match cannot respawn into that same match. Do not count a dead teammate as a winner.
+- Food and water are essential survival resources. Hunger and dehydration progress over time and can cause elimination if ignored; allow teams to forage, fish, cook, raid depots and share supplies.
+- The match can end once only one team remains, but never before minute 10. If multiple teams remain at the selected match time limit (10–20 minutes, default 15), determine winner by living team members first, objective progress second, and combined food/water reserves third. If all teams are eliminated, return a draw/no-winner result.
+- Show a clear result screen naming the winning team and every surviving teammate. Preserve the selected day/night clock and hard 20-minute maximum.
+- Do not convert this into solo free-for-all. Keep friendly fire disabled by default and ensure all team members share the same win state.
