@@ -1,13 +1,12 @@
 import * as THREE from 'three';
+import { createDetailedBarkMaterial } from './materialLibrary';
 
 export interface VegetationWind {
   update(timeSeconds: number): void;
   dispose(): void;
 }
 
-const barkMaterial = new THREE.MeshStandardMaterial({
-  color: 0x765039, roughness: 0.94, metalness: 0,
-});
+const barkMaterial = createDetailedBarkMaterial();
 const barkDarkMaterial = new THREE.MeshStandardMaterial({
   color: 0x4b3527, roughness: 1,
 });
