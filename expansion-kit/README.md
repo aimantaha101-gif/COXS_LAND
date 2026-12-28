@@ -58,3 +58,11 @@ Use `OCEAN_RENDER_PROFILE` and `OFFSHORE_ISLANDS` from `src/world/oceanRenderPro
 - Use `chooseScavengerDecision` and `HYENA_BEHAVIOR` from `src/gameplay/wildlifeScavenging.ts`. Hyenas investigate unburied remains mostly at night, approach/scavenge, and flee from nearby living players. Keep this non-graphic and avoid surprise spawns inside the camera view. Hyenas are wildlife AI, not an excuse for gore.
 - Use `completeBurial` and `BURIAL_RULES` from `src/gameplay/burialSystem.ts`. A player can use a shovel and soil to bury remains through a timed interaction; buried remains stop attracting scavengers.
 - Keep all systems deterministic, saveable, server-authoritative when multiplayer is added, and performant on Android. Do not claim multiplayer synchronization exists in this single-player integration.
+
+## Combat, weapons and survival tools
+The game-only weapon catalog contains 4 pistols, 4 rifles, 3 sniper/marksman options, 3 shotguns, 6 close-range weapons and 4 long-range support weapons. These are fictional balanced archetypes with abstract game stats, not real-world weapon specifications. Use rarity tiers and distinct handling/reload/mobility trade-offs. Avoid making any one class universally best; tune by playtesting. Weapon drops should be biome/POI-specific and scarce enough to preserve survival tension.
+
+Survival tools include a grass sickle for cutting grass and collecting fiber, a utility knife for basic harvesting/crafting, and a fire starter for campfires and cooking fires.
+
+## Major island points of interest
+Use `WORLD_POINTS_OF_INTEREST` from `src/world/poiCatalog.ts`. Add a guarded army camp on inland high ground with fence, watchtowers, barracks, command tent, vehicle shed, supply store, radio mast and patrol routes. It should be a high-risk loot/objective location, not the default player spawn. Add an Island Fire & Rescue Station near a road/coast with fire-engine bay, rescue-boat dock, equipment store, watch room and emergency objective. The volcano remains a distant horizon landmark, not a playable landmass on the main island.
