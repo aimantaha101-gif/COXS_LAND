@@ -6,15 +6,26 @@ Engine-independent TypeScript foundations for the next COX'S LAND world expansio
 - Vehicle profiles, fixed-step vehicle motion, surface rules and damage helpers.
 - Road path sampling, road surface metadata and normalized island road network.
 - Grid-snapped building placement validation and construction costs.
-- Tropical vegetation descriptors and coastal ground-material blending.
+- Tropical vegetation descriptors, detailed foliage art direction and coastal ground-material blending.
 - Large-island normalized layout, jungle regions, highlands and camp clearing.
 - Deterministic terrain height sampling and mountain-road network.
 - Distant volcanic cone, far-away snow-capped alpine mountain and visible sun profile.
-- Freshwater canal/creek routes with planned bridges and grassy/muddy banks.
+- Freshwater canal/creek routes, clear-water/visible-riverbed rendering profile and bridge requirements.
+- Match clock with selectable 10–20 minute rounds, 15-minute default, and an even 50/50 day/night solar cycle.
 - Persistent auto-run controller for Free-Fire-style mobile movement.
 
-## Canal integration
-Use `getIslandCanals(bounds)` to obtain the central freshwater canal and jungle creek. Generate shallow water ribbon meshes, visible bank geometry and bridge decks at the normalized bridge positions. Keep the canal separate from the ocean system; use a low-cost freshwater material and gentle surface motion. Confirm canal depth and player swim/wade rules against the current player controller.
+## Central jungle river and bridge
+Use `getIslandCanals(currentBounds)` from `src/world/canalNetwork.ts`. Create an actual freshwater ribbon through the jungle and at least one fully traversable bridge (preferably render all planned crossing points). The bridge deck must sit above the water, connect both banks, have visible supports/guard rails, and have player plus vehicle collision. Do not leave it as a decorative prop.
+
+Follow `RIVER_RENDER_PROFILE` in `src/world/riverRenderProfile.ts`: clear shallow water, layered depth tint, gentle ripples/current, and a visible riverbed with varied stones, sand patches and sparse submerged plants. The bed should be clearest near shallow banks and naturally fade with depth. Keep freshwater visually distinct from the ocean. Avoid expensive real-time reflections and screen-space refraction on mobile.
+
+## Detailed tropical vegetation
+Follow `VEGETATION_DETAIL_PROFILE` in `src/environment/vegetationDetailProfile.ts`. Coconut palms need curved/ringed trunks, individually shaped fronds and visible coconut clusters. Broadleaf canopies must be layered and irregular, not identical spheres. Grass must have visible 3D blade/clump silhouettes, varied heights/colors, and patches of soil, sand and dirt between it—never a flat uniform green carpet. Add ferns, shrubs, occasional vines, roots, leaf litter and fallen branches. Use deterministic instancing, LOD and limited near-field shadows for mobile performance.
+
+## Sun and complete day/night match cycle
+Use `getMatchClockState(elapsedSeconds, selectedDurationMinutes)` from `src/world/matchClock.ts`. Match duration is selectable from 10 to 20 minutes; default is 15. The selected match runs one complete solar cycle: it starts at night, sunrise occurs at 25% elapsed, daytime lasts through the middle 50%, sunset occurs at 75%, then night returns. This makes total daylight and total darkness each exactly half the match. Drive the visible sun disc, azimuth/elevation, directional light, ambient light, sky tint and environmental colors from the returned state. The sun must visibly rise, cross the sky and set; sunset should become orange/red. Pause must stop the match clock.
+
+A match may end early only after minute 10 when a decisive condition is met (only one team remains or a decisive objective is completed). Otherwise it continues to the selected duration, with 20 minutes as the hard maximum. At the hard limit, determine the winner by survival, then objective progress, then team supplies. Use simulation delta, not wall-clock time.
 
 ## Auto-run integration
 The RUN button must toggle persistent auto-forward, not send a one-frame movement event. With RUN enabled, the character moves forward without touching the joystick. Joystick X steers/strafe-controls; pulling the stick backward deliberately reverses. Releasing the joystick must not cancel auto-run. Feed `resolveAutoRunMovement` output into the existing PlayerSystem input before its current gravity, collision and movement logic. Do not create a second controller or bypass collision. See `controls/README.md`.
@@ -24,9 +35,9 @@ The RUN button must toggle persistent auto-forward, not send a one-frame movemen
 2. Expand actual terrain bounds (target 2.8x width, 2.5x depth) only after checking memory, terrain resolution, spawn, collision and mobile frame time.
 3. Sample the height field into the existing terrain mesh; do not create competing terrain systems.
 4. Render dense interior forest with InstancedMesh, preserving road/camp clearings.
-5. Build roads and canals as efficient ribbons that conform to terrain.
+5. Build roads and freshwater canals as efficient ribbons that conform to terrain.
 6. Render volcano and snowy mountain as distant horizon silhouettes with atmospheric fade.
-7. Render an actual sun disc/sprite plus halo and directional light.
+7. Render an actual sun disc/sprite plus halo and directional light; animate all of them from match clock state.
 
 ## Not included / not verified
 - Three.js meshes/materials, final art, character animation, networking, bot navigation, physics-engine collision, audio, UI or APK integration.
