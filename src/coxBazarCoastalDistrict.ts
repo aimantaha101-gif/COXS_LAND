@@ -325,6 +325,56 @@ export function addCoxBazarCoastalDistrict(scene: THREE.Scene, terrainHeight: Te
     root.add(canopy);
   }
 
+
+  // Jhau Bon / Casuarina coastal grove: narrow dark trunks and fine drooping needle-like sprays.
+  const jhauBark = new THREE.MeshStandardMaterial({ color: 0x554235, roughness: 1 });
+  const jhauNeedles = new THREE.MeshStandardMaterial({ color: 0x315b3b, roughness: 1 });
+  const jhauNeedlesLight = new THREE.MeshStandardMaterial({ color: 0x477348, roughness: 1 });
+  const jhauPositions = [-18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18].map((x, i) => ({
+    x,
+    z: 43.2 + Math.sin(i * 1.7) * 1.15,
+    scale: 0.82 + (i % 4) * 0.12,
+  }));
+  const jhauTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.22, 0.38, 7.4, 7), jhauBark, jhauPositions.length);
+  jhauTrunks.name = 'casuarina-jhau-grove-trunks';
+  const jhauSprays = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 2.55, 5), jhauNeedles, jhauPositions.length * 14);
+  jhauSprays.name = 'casuarina-jhau-fine-needle-canopy';
+  const jhauSpraysLight = new THREE.InstancedMesh(new THREE.ConeGeometry(0.11, 1.55, 4), jhauNeedlesLight, jhauPositions.length * 14);
+  jhauSpraysLight.name = 'casuarina-jhau-fine-secondary-foliage';
+  const jhauDummy = new THREE.Object3D();
+  const upAxis = new THREE.Vector3(0, 1, 0);
+  const branchDirection = new THREE.Vector3();
+  let sprayIndex = 0;
+  jhauPositions.forEach((tree, treeIndex) => {
+    const baseY = terrainHeight(tree.x, tree.z);
+    jhauDummy.position.set(tree.x, baseY + 3.7 * tree.scale, tree.z);
+    jhauDummy.rotation.set(0, treeIndex * 0.3, (treeIndex % 2 ? 0.035 : -0.025));
+    jhauDummy.scale.set(tree.scale, tree.scale, tree.scale);
+    jhauDummy.updateMatrix();
+    jhauTrunks.setMatrixAt(treeIndex, jhauDummy.matrix);
+    for (let branch = 0; branch < 14; branch++) {
+      const angle = (branch / 14) * Math.PI * 2 + treeIndex * 0.4;
+      const layer = branch % 4;
+      const radius = 0.55 + (layer / 4) * 0.95;
+      const height = 6.25 - (layer / 4) * 2.7;
+      branchDirection.set(Math.cos(angle) * 0.7, -0.72, Math.sin(angle) * 0.7).normalize();
+      jhauDummy.position.set(tree.x + Math.cos(angle) * radius * tree.scale, baseY + height * tree.scale, tree.z + Math.sin(angle) * radius * tree.scale);
+      jhauDummy.quaternion.setFromUnitVectors(upAxis, branchDirection);
+      jhauDummy.scale.set(tree.scale, tree.scale * (0.92 + (branch % 3) * 0.12), tree.scale);
+      jhauDummy.updateMatrix();
+      jhauSprays.setMatrixAt(sprayIndex, jhauDummy.matrix);
+      jhauDummy.position.addScaledVector(branchDirection, -0.18 * tree.scale);
+      jhauDummy.scale.set(tree.scale * 0.8, tree.scale * 0.9, tree.scale * 0.8);
+      jhauDummy.updateMatrix();
+      jhauSpraysLight.setMatrixAt(sprayIndex, jhauDummy.matrix);
+      sprayIndex++;
+    }
+  });
+  jhauTrunks.castShadow = true;
+  jhauSprays.castShadow = false;
+  jhauSpraysLight.castShadow = false;
+  root.add(jhauTrunks, jhauSprays, jhauSpraysLight);
+
   // Procedural soft tropical cloud banks; cheap layered puffs, not volumetric ray marching.
   const cloudRoot = new THREE.Group();
   cloudRoot.name = 'procedural-coastal-cloud-layers';
