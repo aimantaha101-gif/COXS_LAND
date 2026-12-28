@@ -4,10 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.tahmid.coxsland',
   appName: "COX'S LAND",
   webDir: 'dist',
-  bundledWebRuntime: false,
-  android: {
-    allowMixedContent: false,
-  },
+  android: { allowMixedContent: false },
 };
 
 export default config;
