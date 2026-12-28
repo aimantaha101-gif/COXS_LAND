@@ -5,7 +5,8 @@ import { createCoxBazarLootAnchors } from './coxBazarLootZones';
 import { addBangladeshGroundVegetation } from './bangladeshGroundVegetation';
 import { addSaintMartinStyleIslet } from './saintMartinIslet';
 import { addCoxBazarCoastalDistrict } from './coxBazarCoastalDistrict';
-import { applyGraphicsQuality, AdaptiveResolutionController, GRAPHICS_PROFILES } from './graphics/graphicsQuality';
+import { applyGraphicsQuality, AdaptiveResolutionController } from './graphics/graphicsQuality';
+import { createDetailedCoconutPalm } from './graphics/realisticVegetation';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -22,42 +23,11 @@ function terrainHeight(x: number, z: number) {
   return distance > 52 ? -4 : -1.5 + hills + centerRise;
 }
 
-function makePalm(scene: THREE.Scene, x: number, z: number, scale: number) {
-  const group = new THREE.Group();
-  group.position.set(x, terrainHeight(x, z), z);
-  group.scale.setScalar(scale);
-  const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.22, 0.38, 5.5, 7),
-    new THREE.MeshStandardMaterial({ color: 0x79502e, roughness: 1 }),
-  );
-  trunk.position.y = 2.7;
-  trunk.rotation.z = -0.08;
-  trunk.castShadow = true;
-  group.add(trunk);
-
-  const crown = new THREE.Group();
-  crown.position.y = 5.35;
-  for (let i = 0; i < 7; i++) {
-    const leaf = new THREE.Mesh(
-      new THREE.ConeGeometry(0.48, 4.6, 5),
-      new THREE.MeshStandardMaterial({ color: i % 2 ? 0x287d45 : 0x399653, roughness: 0.95 }),
-    );
-    leaf.position.y = -0.55;
-    leaf.rotation.z = Math.PI / 2.25;
-    leaf.rotation.y = (i / 7) * Math.PI * 2;
-    leaf.scale.set(0.55, 1, 0.28);
-    leaf.rotateZ(-0.38);
-    leaf.castShadow = true;
-    crown.add(leaf);
-  }
-  group.add(crown);
-  scene.add(group);
-}
 
 function makeRock(scene: THREE.Scene, x: number, z: number, scale: number) {
   const rock = new THREE.Mesh(
-    new THREE.DodecahedronGeometry(scale, 0),
-    new THREE.MeshStandardMaterial({ color: 0x777d76, roughness: 1, flatShading: true }),
+    new THREE.IcosahedronGeometry(scale, 1),
+    new THREE.MeshStandardMaterial({ color: 0x777d76, roughness: 0.94, metalness: 0.02 }),
   );
   rock.position.set(x, terrainHeight(x, z) + scale * 0.45, z);
   rock.rotation.set(Math.random(), Math.random(), Math.random());
@@ -92,7 +62,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   sun.position.set(-35, 55, 25);
   sun.castShadow = true;
   scene.add(sun);
-  const graphicsProfile = applyGraphicsQuality(renderer, scene, sun, 'HIGH');
+  const graphicsProfile = applyGraphicsQuality(renderer, scene, sun, 'ULTRA');
   const adaptiveResolution = new AdaptiveResolutionController(renderer, graphicsProfile, host);
 
   const water = new THREE.Mesh(
@@ -103,7 +73,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   water.position.y = -2.55;
   scene.add(water);
 
-  const terrainGeometry = new THREE.PlaneGeometry(120, 120, 90, 90);
+  const terrainGeometry = new THREE.PlaneGeometry(120, 120, 160, 160);
   terrainGeometry.rotateX(-Math.PI / 2);
   const positions = terrainGeometry.attributes.position as THREE.BufferAttribute;
   const colors: number[] = [];
@@ -124,7 +94,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   terrainGeometry.computeVertexNormals();
   const terrain = new THREE.Mesh(
     terrainGeometry,
-    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true }),
+    new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0, flatShading: false }),
   );
   terrain.receiveShadow = true;
   scene.add(terrain);
@@ -132,7 +102,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   for (let i = 0; i < 22; i++) {
     const angle = (i / 22) * Math.PI * 2 + 0.2;
     const radius = 28 + (i % 4) * 4;
-    makePalm(scene, Math.cos(angle) * radius, Math.sin(angle) * radius, 0.72 + (i % 3) * 0.13);
+    createDetailedCoconutPalm(scene, Math.cos(angle) * radius, Math.sin(angle) * radius, 0.72 + (i % 3) * 0.13, 900 + i);
   }
   for (let i = 0; i < 16; i++) {
     const angle = i * 2.399;
