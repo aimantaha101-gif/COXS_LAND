@@ -1,56 +1,64 @@
-# Gemini Integration Prompt — COX'S LAND World Expansion
+# Gemini Integration Prompt — COX'S LAND World + Mobile Controls
 
-The owner has added a modular TypeScript expansion kit in GitHub branch `expansion/vehicles-building-world-kit`, under `expansion-kit/`.
+The owner has added modular TypeScript systems in GitHub branch `expansion/vehicles-building-world-kit`, under `expansion-kit/`.
 
 ## Mandatory source handling
-- Work in the currently open COX'S LAND AI Studio workspace and preserve its exact current source version.
-- Import/copy only the `expansion-kit/` directory from this branch. Do not replace existing game files with the older prototype branch.
-- Do not change React + TypeScript + Vite + Three.js + Capacitor.
-- Do not modify GitHub `main`.
-- Keep current Package 02 player movement and Package 03 ocean/island logic working. Extend them through small adapters.
-- Do not start another broad audit. Inspect only the current IslandWorld bounds, height query, terrain mesh creation, scene setup and renderer entry points needed for integration, then implement.
+- Work in the currently open COX'S LAND AI Studio workspace and preserve its exact source version.
+- Import/copy only the `expansion-kit/` directory from this branch. Do not replace current game files with the older prototype branch.
+- Keep React + TypeScript + Vite + Three.js + Capacitor. Do not modify GitHub `main`.
+- Preserve Package 02 player movement and Package 03 island/ocean. Extend through small adapters.
+- Do not perform repeated broad audits. Inspect only files needed to connect terrain, scene, input and PlayerSystem, then implement in one focused pass.
 
-## Required world result
-The present island feels too small. Make the actual playable island substantially larger, targeting about 2.8x its current width and 2.5x its current depth as a starting target. This is a real terrain/world-bounds expansion, not a camera zoom. Before applying the scale, update terrain resolution, collision/world bounds, spawn positions, camera limits and resource placement consistently. Keep mobile memory and frame-time safe; if the full target is too expensive, use the largest tested safe scale and report the measured result.
+## A. Required world
+The island is currently too small. Expand the actual playable landmass (initial target 2.8x width and 2.5x depth, or largest measured safe scale). This is not a camera zoom. Update terrain resolution, world/collision bounds, spawn, camera limits and resource positions consistently.
+- Broad beach belt around a large interior.
+- Dense central, west and east tropical jungle, with clearings and road corridors.
+- Rolling hills and two inland highland ridges.
+- Coastal asphalt road, jungle dirt track, gravel mountain roads and winding switchbacks.
+- A separate distant volcano with summit crater and dark rock bands.
+- A much farther Japanese alpine-style snow-capped mountain on the opposite horizon, with rocky lower slopes and atmospheric fade.
+- A visible sun disc with halo/glow and matching directional light.
+- Preserve ocean/coastline quality and player movement/collision.
 
-The island must have:
-- A broad beach/coastal belt around a much larger interior.
-- A substantial central jungle plus separate west/east forest regions, with visible dense 3D tropical trees, palms, shrubs and layered ground vegetation.
-- Multiple rolling hills and two main inland highland ridges, with visible changes in elevation and rock/grass material transitions.
-- A clear camp/village clearing and open paths; do not fill every square metre with trees.
-- A road network: coastal asphalt route, jungle dirt track, gravel mountain roads and winding switchbacks climbing hills. Road meshes must conform to the terrain height and not float or clip.
-- Keep the playable volcano out of the main beach spawn. Render the volcanic mountain as a distinct distant horizon landmark with a readable summit crater and dark rock bands.
-- Render a second, much farther mountain on the opposite horizon: a large Japanese alpine-style peak with a bright snow cap, rocky lower slopes, layered ridges and atmospheric distance fade. It must read as a huge far-away mountain, not a small prop.
-- A visible sun disc in the sky, with soft halo/glow and matching directional light. Do not rely on directional lighting alone; the sun itself must be visible.
-- Preserve ocean/coastline quality and current movement/collision behavior.
+## B. Add the central freshwater canal
+- Use `getIslandCanals(currentBounds)` from `world/canalNetwork.ts`.
+- Create a visible freshwater canal crossing the island interior, plus a narrower jungle creek.
+- Build low-cost water ribbon meshes with shallow banks, grass/mud edges and gentle ripples.
+- Add bridges at the planned crossing points. Bridge decks must sit above water and connect to walkable land.
+- The canal is not the ocean. Keep water material and shoreline distinct.
+- Integrate existing player swim/wade behavior: shallow edge should be wadeable if supported; deeper middle should trigger existing swim state. Do not break current collision.
 
-## Implementation instructions
-1. Read `expansion-kit/src/index.ts` and the `world/` modules. Connect the exports to the existing project using the current bounds and height-query APIs.
-2. Use `getIslandExpansionTarget` as a target only; apply consistent world scaling to terrain, roads, vegetation, buildings, spawn, collision and camera bounds.
-3. Use `sampleIslandTerrain` to generate the terrain height field, but adapt its output to the existing water level and terrain coordinate system. Do not create a second competing terrain system.
-4. Use normalized landmarks and convert them through the current IslandWorld bounds.
-5. Use `getIslandRoadNetwork` for route centerlines. Generate efficient Three.js ribbon meshes, sample the terrain under each vertex, add shoulder/edge variation and use switchbacks on slopes.
-6. Populate interior forest with InstancedMesh batches and near/mid/far density tiers. Keep clearings and road corridors free of blocking vegetation.
-7. Build the volcano and snow mountain as distant horizon silhouettes with atmospheric perspective. They are backdrop geometry beyond the playable island, not tiny objects placed beside the player.
-8. Create the visible sun disc and halo in the sky and align the directional light with its direction.
-9. Keep shadows limited, avoid real-time reflections, avoid one mesh per grass blade, and do not update terrain geometry every frame.
-10. Preserve current player controls and test beach spawn, jungle traversal, hill climbing, road alignment and camera bounds.
+## C. Fix RUN button / mobile movement (high priority)
+There is a real bug: pressing RUN currently does not move the character unless the joystick is also pushed. Fix the existing input pipeline; do not merely change the button appearance.
+Required Free-Fire-style behavior:
+1. Tap RUN once: persistent auto-forward begins immediately, without touching/holding the joystick.
+2. While auto-run is active, the character keeps moving when the joystick is released.
+3. Joystick left/right steers or strafes relative to the camera while auto-forward remains active. User should not need to push the joystick forward.
+4. Pull joystick fully backward to intentionally reverse.
+5. Tap RUN again: auto-forward stops. Normal joystick movement continues to work.
+6. Jump, swimming, gravity, collisions, camera follow and pause/resume must continue using the existing PlayerSystem.
+7. Reset auto-run on death/respawn/game-over and handle pause consistently with the existing lifecycle.
+8. The RUN control must be a persistent toggle, not a one-frame keydown event, not dependent on joystick movement, and not reset every render frame.
 
-## Existing kit systems
-- Vehicle handling, vehicle surface rules and damage helpers.
-- Road sampling and road surface presets.
-- Modular building placement and construction costs.
-- Tropical vegetation catalog and deterministic placement.
-- Coastal material blending.
-- Large-island layout, terrain height sampler, mountain-road network, distant volcano/snow-mountain and visible-sun profiles.
+Implementation:
+- Read `controls/README.md` and import `toggleAutoRun` and `resolveAutoRunMovement`.
+- Keep autoRun state in the existing input/controller owner.
+- On RUN click, toggle persistent state.
+- Every simulation tick, combine auto-forward and joystick axes using camera yaw, then pass the resulting world-space movement vector into the existing PlayerSystem before its normal physics/collision step.
+- Check whether current PlayerSystem expects local axes or world-space direction; adapt correctly. Avoid double-applying camera yaw.
+- Ensure RUN alone works on touch devices; ensure joystick X steers without cancelling forward; ensure manual joystick works when auto-run is off.
+- Do not create a parallel player controller and do not bypass collision.
 
-## Work discipline / credit saving
-- Do not spend credits generating repeated plans, audits or speculative tests.
-- Make the code changes in one focused implementation pass.
-- Run one consolidated typecheck, test and production build after integration.
-- Report exactly what was implemented, what passed, any performance numbers measured, and what remains unverified.
-- Do not claim a feature works visually or on Android unless actually previewed/tested.
-- Do not create final character models or final vehicle art; the owner will direct those separately.
+## D. Existing kit
+Vehicles, roads, building placement, tropical vegetation, coastal materials, expanded island layout, terrain sampler, distant mountains/sun, canal network and auto-run movement helper.
+
+## E. Work discipline
+- Do not spend credits on repeated plans, audits or speculative tests.
+- Implement the actual integration in one focused pass.
+- Run one consolidated typecheck, test and production build.
+- Report exact files changed, test/build result, visual preview result and any unverified Android behavior.
+- Do not claim success unless the feature was actually tested.
+- Do not create final character models or vehicle art; the owner will direct those separately.
 
 ## Gameplay direction
-COX'S LAND is a team-based survival game. Teams build and defend camps; enemy teams raid for food and supplies. Keep this gameplay direction intact.
+COX'S LAND is a team-based survival game. Teams build and defend camps; enemy teams raid for food and supplies. Preserve this design.
