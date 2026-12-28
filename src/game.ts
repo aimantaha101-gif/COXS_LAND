@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { MutableRefObject } from 'react';
 import { addCoxBazarMountainSector } from './coxBazarMountainSector';
+import { createCoxBazarLootAnchors } from './coxBazarLootZones';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -124,6 +125,8 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
 
   // Inland side: dense Cox's Bazar hill jungle, winding paved access road and elevated army camp.
   addCoxBazarMountainSector(scene, { terrainHeight });
+  // Dense tourist-district scavenging and separate high-risk mountain-camp loot anchors.
+  scene.userData.lootAnchors = createCoxBazarLootAnchors(terrainHeight);
 
   const player = new THREE.Group();
   const bodyMaterial = new THREE.MeshStandardMaterial({ color: 0x315d79, roughness: 0.82 });
