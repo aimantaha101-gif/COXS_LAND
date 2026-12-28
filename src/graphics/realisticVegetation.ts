@@ -180,7 +180,6 @@ export function createDetailedCoconutPalm(
         batch.count = batchCounts[index];
         batch.instanceMatrix.needsUpdate = true;
         if (batch.count > 0) crown.add(batch);
-        else batch.dispose();
       });
     }
   }
