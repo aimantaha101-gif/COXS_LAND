@@ -18,15 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck and build web game
+        run: npm run build
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
       - uses: android-actions/setup-android@v3
-      - name: Install dependencies
-        run: npm install
-      - name: Typecheck and build web game
-        run: npm run build
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Android project
