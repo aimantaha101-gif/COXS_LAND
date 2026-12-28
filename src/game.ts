@@ -5,6 +5,7 @@ import { createCoxBazarLootAnchors } from './coxBazarLootZones';
 import { addBangladeshGroundVegetation } from './bangladeshGroundVegetation';
 import { addSaintMartinStyleIslet } from './saintMartinIslet';
 import { addCoxBazarCoastalDistrict } from './coxBazarCoastalDistrict';
+import { applyGraphicsQuality, AdaptiveResolutionController, GRAPHICS_PROFILES } from './graphics/graphicsQuality';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -73,18 +74,26 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 260);
   camera.position.set(0, 8, 12);
 
-  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false,
+    powerPreference: 'high-performance',
+    stencil: false,
+    depth: true,
+    preserveDrawingBuffer: false,
+  });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.08;
   host.appendChild(renderer.domElement);
 
   scene.add(new THREE.HemisphereLight(0xd8f3ff, 0x58633e, 2.0));
   const sun = new THREE.DirectionalLight(0xffe2b4, 2.1);
   sun.position.set(-35, 55, 25);
-  sun.castShadow = false;
+  sun.castShadow = true;
   scene.add(sun);
+  const graphicsProfile = applyGraphicsQuality(renderer, scene, sun, 'HIGH');
+  const adaptiveResolution = new AdaptiveResolutionController(renderer, graphicsProfile, host);
 
   const water = new THREE.Mesh(
     new THREE.PlaneGeometry(260, 260),
@@ -212,6 +221,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     camera.position.lerp(cameraPosition, 1 - Math.exp(-5 * delta));
     camera.lookAt(target);
 
+    adaptiveResolution.update(delta * 1000, now);
     renderer.render(scene, camera);
   };
   frame = requestAnimationFrame(animate);
