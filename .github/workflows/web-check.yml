@@ -1,0 +1,23 @@
+name: COX'S LAND TypeScript and Web Build
+
+on:
+  push:
+    branches:
+      - expansion/vehicles-building-world-kit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck and production web build
+        run: npm run build
