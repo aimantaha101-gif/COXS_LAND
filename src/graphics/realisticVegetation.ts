@@ -82,13 +82,14 @@ export function createDetailedCoconutPalm(
   scene: THREE.Scene,
   x: number,
   z: number,
+  groundY = 0,
   scale = 1,
   seed = 1,
 ): THREE.Group {
   const random = seeded(seed);
   const tree = new THREE.Group();
   tree.name = 'photoreal-coconut-palm';
-  tree.position.set(x, 0, z);
+  tree.position.set(x, groundY, z);
   tree.scale.setScalar(scale);
 
   const trunkCurve = new THREE.CatmullRomCurve3([
@@ -135,6 +136,16 @@ export function createDetailedCoconutPalm(
     makeLeafletGeometry(1.12, 0.27),
     makeLeafletGeometry(1.32, 0.3),
   ];
+  const leafCount = 22;
+  const totalLeafletCapacity = 11 * 2 * leafCount;
+  const leafletBatches = leafMaterials.map((material, index) => {
+    const batch = new THREE.InstancedMesh(leafletGeometries[1], material, totalLeafletCapacity);
+    batch.name = `palm-individual-leaflet-batch-${index}`;
+    batch.castShadow = true;
+    return batch;
+  });
+  const leafletCounts = [0, 0, 0, 0];
+  const dummy = new THREE.Object3D();
   for (let frond = 0; frond < 11; frond++) {
     const angle = (frond / 11) * Math.PI * 2 + random() * 0.12;
     const length = 3.5 + random() * 1.25;
@@ -153,36 +164,34 @@ export function createDetailedCoconutPalm(
     rachis.castShadow = true;
     crown.add(rachis);
 
-    const leafCount = 22;
-    // Leaflets are batched into InstancedMeshes (not thousands of individual draw calls).
     for (let side = -1; side <= 1; side += 2) {
-      const batches = leafMaterials.map((material, materialIndex) => {
-        const batch = new THREE.InstancedMesh(leafletGeometries[1], material, leafCount);
-        batch.name = `palm-frond-${frond}-leaflets-${materialIndex}`;
-        batch.castShadow = true;
-        return batch;
-      });
-      let batchCounts = [0, 0, 0, 0];
-      const dummy = new THREE.Object3D();
       for (let j = 0; j < leafCount; j++) {
         const t = (j + 1) / (leafCount + 1);
         const center = rachisCurve.getPoint(t);
         const materialIndex = Math.floor(random() * leafMaterials.length);
         const leafletLength = (0.72 + Math.sin(t * Math.PI) * 0.5) * (1 - t * 0.34);
-        const batch = batches[materialIndex];
         dummy.position.copy(center);
-        dummy.rotation.set(side * (0.22 + t * 0.36), angle + side * (0.34 + t * 0.42), (random() - 0.5) * 0.12);
-        dummy.scale.set(leafletLength * (0.9 + random() * 0.22), leafletLength, leafletLength);
+        dummy.rotation.set(
+          side * (0.22 + t * 0.36),
+          angle + side * (0.34 + t * 0.42),
+          (random() - 0.5) * 0.12,
+        );
+        dummy.scale.set(
+          leafletLength * (0.9 + random() * 0.22),
+          leafletLength,
+          leafletLength,
+        );
         dummy.updateMatrix();
-        batch.setMatrixAt(batchCounts[materialIndex]++, dummy.matrix);
+        const batch = leafletBatches[materialIndex];
+        batch.setMatrixAt(leafletCounts[materialIndex]++, dummy.matrix);
       }
-      batches.forEach((batch, index) => {
-        batch.count = batchCounts[index];
-        batch.instanceMatrix.needsUpdate = true;
-        if (batch.count > 0) crown.add(batch);
-      });
     }
   }
+  leafletBatches.forEach((batch, index) => {
+    batch.count = leafletCounts[index];
+    batch.instanceMatrix.needsUpdate = true;
+    crown.add(batch);
+  });
   tree.add(crown);
 
   // Coconut clusters below the crown.
