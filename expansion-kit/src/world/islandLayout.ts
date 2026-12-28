@@ -18,7 +18,6 @@ export const ISLAND_LANDMARKS: readonly WorldLandmark[] = [
   { id:"east-jungle", kind:"jungle", center:{x:0.78,z:0.48}, radius:{x:0.15,z:0.25}, elevation:6 },
   { id:"north-highlands", kind:"hill", center:{x:0.50,z:0.28}, radius:{x:0.27,z:0.18}, elevation:42 },
   { id:"south-highlands", kind:"hill", center:{x:0.58,z:0.72}, radius:{x:0.24,z:0.16}, elevation:29 },
-  { id:"volcano-island", kind:"volcano", center:{x:0.12,z:0.28}, radius:{x:0.105,z:0.13}, elevation:125 },
   { id:"camp-clearing", kind:"village", center:{x:0.49,z:0.61}, radius:{x:0.075,z:0.055}, elevation:7 }
 ] as const;
 
