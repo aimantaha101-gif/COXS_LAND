@@ -9,6 +9,7 @@ import { applyGraphicsQuality, AdaptiveResolutionController } from './graphics/g
 import { createDetailedCoconutPalm } from './graphics/realisticVegetation';
 import { createDetailedTerrainMaterial } from './graphics/materialLibrary';
 import { createDetailedPlayerCharacter } from './graphics/characterRenderer';
+import { createCoastalWaterMaterial } from './graphics/waterSurface';
 
 export type GameInput = { x: number; y: number; run: boolean };
 
@@ -67,9 +68,10 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
   const graphicsProfile = applyGraphicsQuality(renderer, scene, sun, 'ULTRA');
   const adaptiveResolution = new AdaptiveResolutionController(renderer, graphicsProfile, host);
 
+  const coastalWater = createCoastalWaterMaterial();
   const water = new THREE.Mesh(
-    new THREE.PlaneGeometry(260, 260),
-    new THREE.MeshStandardMaterial({ color: 0x258fa8, roughness: 0.28, metalness: 0.08 }),
+    new THREE.PlaneGeometry(260, 260, 180, 180),
+    coastalWater.material,
   );
   water.rotation.x = -Math.PI / 2;
   water.position.y = -2.55;
@@ -148,6 +150,7 @@ export function createGame(host: HTMLDivElement, input: MutableRefObject<GameInp
     frame = requestAnimationFrame(animate);
     const delta = Math.min((now - previous) / 1000, 0.04);
     groundVegetation.update(now / 1000);
+    coastalWater.update(now / 1000);
     coastalDistrict.update(now / 1000);
     previous = now;
 
