@@ -4,32 +4,36 @@ Engine-independent TypeScript foundations for the next COX'S LAND world expansio
 
 ## Included systems
 - Vehicle profiles, fixed-step vehicle motion, surface rules and damage helpers.
-- Road path sampling, road surface metadata and a normalized island road network.
+- Road path sampling, road surface metadata and normalized island road network.
 - Grid-snapped building placement validation and construction costs.
 - Tropical vegetation descriptors and coastal ground-material blending.
-- Large-island normalized layout with beach belts, central/west/east jungle zones, inland highlands and a camp clearing.
-- Deterministic terrain height sampling for a much larger playable landmass.
-- Coastal ring road, jungle dirt track, gravel mountain passes and a volcanic trail.
-- Two separate distant horizon silhouettes: a volcanic cone with crater and a far-away snow-capped alpine/Japanese-style mountain.
-- Visible sun-disc, halo and directional-light rendering hints.
+- Large-island normalized layout, jungle regions, highlands and camp clearing.
+- Deterministic terrain height sampling and mountain-road network.
+- Distant volcanic cone, far-away snow-capped alpine mountain and visible sun profile.
+- Freshwater canal/creek routes with planned bridges and grassy/muddy banks.
+- Persistent auto-run controller for Free-Fire-style mobile movement.
+
+## Canal integration
+Use `getIslandCanals(bounds)` to obtain the central freshwater canal and jungle creek. Generate shallow water ribbon meshes, visible bank geometry and bridge decks at the normalized bridge positions. Keep the canal separate from the ocean system; use a low-cost freshwater material and gentle surface motion. Confirm canal depth and player swim/wade rules against the current player controller.
+
+## Auto-run integration
+The RUN button must toggle persistent auto-forward, not send a one-frame movement event. With RUN enabled, the character moves forward without touching the joystick. Joystick X steers/strafe-controls; pulling the stick backward deliberately reverses. Releasing the joystick must not cancel auto-run. Feed `resolveAutoRunMovement` output into the existing PlayerSystem input before its current gravity, collision and movement logic. Do not create a second controller or bypass collision. See `controls/README.md`.
 
 ## World-generation integration
-1. Use the current Package 03 bounds as the coordinate adapter; convert normalized layout positions into those bounds.
-2. Expand the actual playable terrain bounds (target approximately 2.8x current width and 2.5x current depth) only after checking memory, terrain resolution, spawn coordinates, collision bounds and mobile frame time. Do not merely zoom the camera out.
-3. Sample `sampleIslandTerrain(x,z,bounds)` to build one terrain mesh. Use biome output for beach, grassland, jungle and rock material regions.
-4. Place dense instanced tropical forest in the interior zones, leaving roads, camps, spawn and sightline clearings open.
-5. Build the road network as Three.js ribbons/tubes, sample height along every point, and use switchbacks on steep mountain slopes.
-6. Render the volcano and snowy mountain as distant horizon/backdrop geometry beyond the playable island; apply atmospheric fade and do not make them look like tiny nearby props.
-7. Render an actual sun disc/sprite plus soft halo and directional light. A directional light by itself is not a visible sun.
-8. Add layered water/coast and keep all repeated vegetation instanced.
+1. Adapt normalized positions to the current Package 03 bounds.
+2. Expand actual terrain bounds (target 2.8x width, 2.5x depth) only after checking memory, terrain resolution, spawn, collision and mobile frame time.
+3. Sample the height field into the existing terrain mesh; do not create competing terrain systems.
+4. Render dense interior forest with InstancedMesh, preserving road/camp clearings.
+5. Build roads and canals as efficient ribbons that conform to terrain.
+6. Render volcano and snowy mountain as distant horizon silhouettes with atmospheric fade.
+7. Render an actual sun disc/sprite plus halo and directional light.
 
 ## Not included / not verified
-- Three.js meshes/materials, final art assets, character models/animations, multiplayer networking, bot navigation, physics-engine collision, audio, UI, or APK integration.
-- No claim that this kit is playable in AI Studio until adapters are connected and verified there.
-- The new TypeScript modules have been added to GitHub but have not yet been run through the current AI Studio project's typecheck, tests or build.
+- Three.js meshes/materials, final art, character animation, networking, bot navigation, physics-engine collision, audio, UI or APK integration.
+- New modules have not yet been compiled or tested inside the current AI Studio project.
 
 ## Constraints
-- Keep React + TypeScript + Vite + Three.js + Capacitor. No new runtime dependencies.
-- Do not replace current Package 02 movement or Package 03 files with older prototype files.
-- Do not create final character or vehicle art; the owner will provide visual direction later.
-- Mobile-first: one terrain mesh, instanced foliage, capped shadows, no real-time ocean reflections, distance-based vegetation density.
+- Keep React + TypeScript + Vite + Three.js + Capacitor; no new runtime dependencies.
+- Do not replace current Package 02/03 files with older prototype files.
+- Do not create final character or vehicle art; owner will direct those later.
+- Mobile-first: instanced foliage, capped shadows, no real-time reflections, distance-based density.
